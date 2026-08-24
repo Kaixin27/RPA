@@ -1,0 +1,13 @@
+﻿{
+  "Name": "2 - Access Recruitment Platform",
+  "Type": "Screen",
+  "Id": "gpvty3I98EmBbHq_MRZoOw",
+  "Reference": "YbRd4in4IUKFKvmWDSM3UQ/gpvty3I98EmBbHq_MRZoOw",
+  "ParentRef": "YbRd4in4IUKFKvmWDSM3UQ/Q2b2UirkmUepjl7AcK1N2Q",
+  "Created": "2026-08-24T06:36:23.6806998Z",
+  "Updated": "2026-08-24T06:36:23.6806998Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

@@ -1,0 +1,12 @@
+﻿{
+  "Name": "2 - Access Recruitment Platform",
+  "Type": "App",
+  "Id": "793e-yEJR0K3Bmk14iAXRA",
+  "Reference": "YbRd4in4IUKFKvmWDSM3UQ/793e-yEJR0K3Bmk14iAXRA",
+  "Created": "2026-08-24T06:36:23.1785906Z",
+  "Updated": "2026-08-24T06:36:23.1785906Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

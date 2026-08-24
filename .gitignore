@@ -1,0 +1,12 @@
+# UiPath Studio auto-generated / regenerable caches
+.local/
+.settings/
+
+# Studio/Windows artifacts
+*.user
+Thumbs.db
+desktop.ini
+
+# Packaged output (produced by `uip rpa pack` / Publish)
+*.nupkg
+Output/

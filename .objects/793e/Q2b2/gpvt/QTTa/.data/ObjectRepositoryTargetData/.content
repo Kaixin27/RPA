@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="ZGnpiziIqUef0Z8JhgMpSw" Reference="YbRd4in4IUKFKvmWDSM3UQ/QTTa1iuD9k22ft3ArfP6JQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="linkedin.com/in/sayaamiruladli" CVScreenId="7df61f90-fe0c-4206-98c4-e753ceba6585" CvTextArea="726, 666, 64, 16" CvTextArgument="Show all" CvType="Text" DesignTimeRectangle="325, 991, 891, 36" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;main&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;a&amp;gt;span' tag='SPAN' /&gt;" Guid="240cafc4-b80a-4014-b6a2-188da2839785" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Amirul Adli | LinkedIn' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target CVScreenId="6ad275ea-84b6-4793-b668-79751a09b6eb" CvTextArea="726, 666, 64, 16" CvTextArgument="Show all" CvType="Text" DesignTimeRectangle="727, 1000, 63, 16" ElementType="Text" Guid="2e6836bc-2a0e-42e4-8623-cb64793d59fd" SearchSteps="CV" TargetType="ComputerVisionBased" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="9ea23f69a1d734edcd340056c071b7f7.jpg" xmlns="">0nY_xyIpwl0G2WQNf5zPhHg</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

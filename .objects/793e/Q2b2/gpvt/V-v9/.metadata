@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Click People Filter",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "V-v97WmmikufwwQkC2vl_w",
+  "Reference": "YbRd4in4IUKFKvmWDSM3UQ/V-v97WmmikufwwQkC2vl_w",
+  "ParentRef": "YbRd4in4IUKFKvmWDSM3UQ/gpvty3I98EmBbHq_MRZoOw",
+  "Created": "2026-08-24T08:08:14.4096592Z",
+  "Updated": "2026-08-24T08:08:14.4096592Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="lP_BkxkcPESimPkqIfrdrQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="linkedin.com/search/results/all" CVScreenId="172e8f13-86a5-4949-b9f6-028ebecdfa4f" CvElementArea="520, 157, 72, 35" CvTextArea="532, 167, 46, 17" CvTextArgument="People" CvType="Button" DesignTimeRectangle="522, 159, 67, 32" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='People' tag='LABEL' /&gt;" Guid="0819cc30-c226-42db-bdd9-78287545f8a9" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Search | LinkedIn' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="f4ca48301d6921465445c779ab1cd7d7.jpg" xmlns="">0UWWsh55cn02FI0Lc7864ew</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

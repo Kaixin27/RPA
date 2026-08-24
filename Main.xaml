@@ -1,0 +1,724 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" this:Main.in_TrackerExcelPath="Data\RecruitmentTracker.xlsx" this:Main.in_HiringRequestPdfPath="Data\Hiring_Request_Form_HR-2026-001.pdf" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:sd2="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:upap="clr-namespace:UiPath.PDF.Activities.PDF;assembly=UiPath.PDF.Activities" xmlns:upr="clr-namespace:UiPath.Platform.ResourceHandling;assembly=UiPath.Platform" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_TrackerExcelPath" Type="InArgument(x:String)" />
+    <x:Property Name="in_HiringRequestPdfPath" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.PDF.Activities.PDF</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.PDF.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+      <x:String>UiPath.Shared.Activities.Business</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.MetadataLoadContext</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldCollapseAll">True</x:Boolean>
+      <x:Boolean x:Key="ShouldExpandAll">False</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1283,1939" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="ShortlistedCount" />
+      <Variable x:TypeArguments="x:Boolean" Default="False" Name="MeetsRequirements" />
+      <Variable x:TypeArguments="x:Boolean" Default="False" Name="EducationMatch" />
+      <Variable x:TypeArguments="x:String" Name="MatchedSkillsText" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="MatchedSkillsCount" />
+      <Variable x:TypeArguments="x:String" Name="CandidateFullProfileText" />
+      <Variable x:TypeArguments="x:String" Name="CandidateSkillsText" />
+      <Variable x:TypeArguments="x:String" Name="CandidateEducationText" />
+      <Variable x:TypeArguments="x:String" Name="CandidateExperienceText" />
+      <Variable x:TypeArguments="x:String" Name="CandidateLocation" />
+      <Variable x:TypeArguments="x:String" Name="CandidateHeadline" />
+      <Variable x:TypeArguments="x:String" Name="CandidateProfileUrl" />
+      <Variable x:TypeArguments="x:String" Name="CandidateName" />
+      <Variable x:TypeArguments="sd2:DataTable" Name="CandidateProfilesDT" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="MinExperienceYears" />
+      <Variable x:TypeArguments="x:String" Name="ExperienceLevelFilter" />
+      <Variable x:TypeArguments="x:String" Name="LocationSearchValue" />
+      <Variable x:TypeArguments="x:String" Name="LocationFilterRaw" />
+      <Variable x:TypeArguments="x:String" Name="EducationRequirement" />
+      <Variable x:TypeArguments="s:String[]" Name="RequiredSkillsList" />
+      <Variable x:TypeArguments="x:String" Name="RequiredSkillsText" />
+      <Variable x:TypeArguments="x:String" Name="SearchKeywords" />
+      <Variable x:TypeArguments="x:String" Name="JobTitle" />
+      <Variable x:TypeArguments="x:String" Name="HiringRequestId" />
+      <Variable x:TypeArguments="x:String" Name="JobRequirementsText" />
+      <Variable x:TypeArguments="sd2:DataTable" Name="CandidateSkillsDT" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Sequence DisplayName="1 - Read Approved Hiring Request" sap:VirtualizedContainerService.HintSize="522,57" sap2010:WorkflowViewState.IdRef="Sequence_2">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <ui:ReadPDFText PreserveFormatting="{x:Null}" ResourceFile="{x:Null}" DisplayName="Read PDF Text" FileName="Data\Hiring_Request_Form_HR-2026-001.pdf" sap:VirtualizedContainerService.HintSize="416,124" sap2010:WorkflowViewState.IdRef="ReadPDFText_1" Range="All" Text="[JobRequirementsText]">
+        <ui:ReadPDFText.Item>
+          <upap:ItemArgument x:TypeArguments="upr:IResource" ResourceFile="{x:Null}" FileName="Data\Hiring_Request_Form_HR-2026-001.pdf" />
+        </ui:ReadPDFText.Item>
+      </ui:ReadPDFText>
+      <Assign DisplayName="Extract Hiring Request ID" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[HiringRequestId]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String" xml:space="preserve">[Regex.Match(
+    JobRequirementsText,
+    "Hiring Request ID:\s*(HR-\d{4}-\d+)",
+    RegexOptions.IgnoreCase
+).Groups(1).Value.Trim()]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Extract Position Required" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_2">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[JobTitle]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String" xml:space="preserve">[Regex.Replace(
+    Regex.Match(
+        JobRequirementsText,
+        "Position Required:\s*(.*?)\s+Number of\s+\d+\s+(.*?)\s+Vacancies:",
+        RegexOptions.Singleline Or RegexOptions.IgnoreCase
+    ).Result("$1 $2").Trim(),
+    "\s+",
+    " "
+)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Extract Minimum Experience" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_11">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Int32">[MinExperienceYears]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Int32" xml:space="preserve">[CInt(
+    Regex.Match(
+        JobRequirementsText,
+        "Minimum\s+(\d+)\s+Years",
+        RegexOptions.IgnoreCase
+    ).Groups(1).Value
+)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Extract Education" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_4">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[EducationRequirement]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String" xml:space="preserve">[Regex.Match(
+    JobRequirementsText,
+    "Education:\s*(.*?)(?=\s*Required Skills:)",
+    RegexOptions.Singleline Or RegexOptions.IgnoreCase
+).Groups(1).Value.Replace(vbCr, " ").Replace(vbLf, " ").Trim()]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Extract Required Skills" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_5">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[RequiredSkillsText]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String" xml:space="preserve">[Regex.Match(
+    JobRequirementsText,
+    "Required Skills:\s*(.*?)(?=\s*Preferred Skills:)",
+    RegexOptions.Singleline Or RegexOptions.IgnoreCase
+).Groups(1).Value.Replace(vbCr, " ").Replace(vbLf, " ").Trim()]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Convert The Skills Into An Array" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_6">
+        <Assign.To>
+          <OutArgument x:TypeArguments="s:String[]">[RequiredSkillsList]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="s:String[]" xml:space="preserve">[RequiredSkillsText.Split(","c).
+    Select(Function(s) s.Trim()).
+    Where(Function(s) Not String.IsNullOrWhiteSpace(s)).
+    ToArray()]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Extract Search Keywords" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_7">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[SearchKeywords]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String" xml:space="preserve">[Regex.Match(
+    JobRequirementsText,
+    "Search Keywords:\s*(.*?)(?=\s*Boolean Search String:)",
+    RegexOptions.Singleline Or RegexOptions.IgnoreCase
+).Groups(1).Value.Replace(vbCr, " ").Replace(vbLf, " ").Trim()]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Extract Experience-Level Filter" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_8">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[ExperienceLevelFilter]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String" xml:space="preserve">[Regex.Match(
+    JobRequirementsText,
+    "Experience\s+Level[\s\S]{0,100}?(Associate\s*-\s*Mid-Senior)",
+    RegexOptions.IgnoreCase
+).Groups(1).Value.Trim()]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Extract Location Filter" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_9">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[LocationFilterRaw]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String" xml:space="preserve">[Regex.Match(
+    JobRequirementsText,
+    "Candidate Location Filter:\s*(.*?)(?=\s*SECTION E|\s*Requested By:)",
+    RegexOptions.Singleline Or RegexOptions.IgnoreCase
+).Groups(1).Value.Replace(vbCr, " ").Replace(vbLf, " ").Trim()]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Clean Location Search Value" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_10">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[LocationSearchValue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String" xml:space="preserve">[If(
+    LocationFilterRaw.Contains("("),
+    LocationFilterRaw.Split("("c)(0).Trim(),
+    LocationFilterRaw.Trim()
+)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:LogMessage DisplayName="Hiring Request Requirements Extracted" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Hiring request &quot; &amp; HiringRequestId &amp; &quot; successfully read. Job requirements extracted for &quot; &amp; JobTitle &amp; &quot;.&quot;]" />
+      <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[&quot;STAGE 1 COMPLETED&quot; &amp; vbCrLf &amp; vbCrLf &amp;&#xA;&quot;Hiring Request: &quot; &amp; HiringRequestId &amp; vbCrLf &amp;&#xA;&quot;Position: &quot; &amp; JobTitle &amp; vbCrLf &amp;&#xA;&quot;Job requirements have been successfully extracted.&quot;]" />
+    </Sequence>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Never]" DisplayName="2 - Access Recruitment Platform" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="522,1859" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.IfNotOpen]" ScopeGuid="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="520,1664" sap2010:WorkflowViewState.IdRef="Sequence_4">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:LogMessage DisplayName="TEST - LinkedIn Accessed" sap:VirtualizedContainerService.HintSize="486,57" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Recruitment platform accessed successfully.&quot;]" />
+            <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="486,57" sap2010:WorkflowViewState.IdRef="MessageBox_2" Text="[&quot;STAGE 2 COMPLETED&quot; &amp; vbCrLf &amp; vbCrLf &amp;&#xA;&quot;LinkedIn recruitment platform has been accessed successfully.&quot;]" />
+            <Sequence DisplayName="3 - Enter Search Keywords Automatically" sap:VirtualizedContainerService.HintSize="486,505" sap2010:WorkflowViewState.IdRef="Sequence_5">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click LinkedIn Search Box" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Version="V5">
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="linkedin.com/feed" CVScreenId="ee2eeaec-a47c-4ff5-9988-a51add7ee986" ContentHash="nXPYCwi4GU-OH05lN90I4Q" CvElementArea="314, 128, 466, 44" CvType="InputBox" DesignTimeRectangle="317, 130, 462, 40" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;header&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div' parentid='root' tag='DIV' /&gt;" Guid="c9b31030-ecac-4fbf-9b1d-8d0c579566a4" InformativeScreenshot="2590d0a2f907242bfa173055d95d674e.jpg" Reference="YbRd4in4IUKFKvmWDSM3UQ/8-253SKCPUyGmZWzVUEfFw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Feed | LinkedIn' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive" />
+                </uix:NClick.Target>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </uix:NClick>
+              <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Search Keywords" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="SameAsCard" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Text="[SearchKeywords]" Version="V5">
+                <uix:NTypeInto.Target>
+                  <uix:TargetAnchorable BrowserURL="linkedin.com/feed" CVScreenId="ee2eeaec-a47c-4ff5-9988-a51add7ee986" ContentHash="nXPYCwi4GU-OH05lN90I4Q" CvElementArea="314, 128, 466, 44" CvType="InputBox" DesignTimeRectangle="317, 130, 462, 40" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;header&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div' parentid='root' tag='DIV' /&gt;" Guid="c9b31030-ecac-4fbf-9b1d-8d0c579566a4" InformativeScreenshot="2590d0a2f907242bfa173055d95d674e.jpg" Reference="YbRd4in4IUKFKvmWDSM3UQ/8-253SKCPUyGmZWzVUEfFw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Feed | LinkedIn' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive" />
+                </uix:NTypeInto.Target>
+              </uix:NTypeInto>
+              <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DisplayName="Press Enter to Search" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_2" InteractionMode="HardwareEvents" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Shortcuts="[d(hk)][k(Enter)][u(hk)]" Version="V5" />
+              <ui:LogMessage DisplayName="Search Keywords Entered" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Candidate search started using keywords: &quot; &amp; SearchKeywords]" />
+              <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Enter Search Keywords Automatically" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="MessageBox_3" Text="[&quot;STAGE 3 COMPLETED&quot; &amp; vbCrLf &amp; vbCrLf &amp;&#xA;&quot;Search keywords entered automatically:&quot; &amp; vbCrLf &amp;&#xA;SearchKeywords]" />
+            </Sequence>
+            <Sequence DisplayName="4 - Apply Search Filters Automatically" sap:VirtualizedContainerService.HintSize="486,57" sap2010:WorkflowViewState.IdRef="Sequence_7">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click People Filter" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="486,194" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Version="V5">
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="linkedin.com/search/results/all" CVScreenId="172e8f13-86a5-4949-b9f6-028ebecdfa4f" ContentHash="lP_BkxkcPESimPkqIfrdrQ" CvElementArea="520, 157, 72, 35" CvTextArea="532, 167, 46, 17" CvTextArgument="People" CvType="Button" DesignTimeRectangle="522, 159, 67, 32" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='People' tag='LABEL' /&gt;" Guid="0819cc30-c226-42db-bdd9-78287545f8a9" InformativeScreenshot="f4ca48301d6921465445c779ab1cd7d7.jpg" Reference="YbRd4in4IUKFKvmWDSM3UQ/V-v97WmmikufwwQkC2vl_w" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Search | LinkedIn' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive" />
+                </uix:NClick.Target>
+              </uix:NClick>
+              <Delay DisplayName="Wait for People Results" Duration="00:00:02" sap:VirtualizedContainerService.HintSize="486,123" sap2010:WorkflowViewState.IdRef="Delay_1" />
+              <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="486,396" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+                <ui:CommentOut.Body>
+                  <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,245" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 1st Connection Filter" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,185" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Version="V5">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable BrowserURL="linkedin.com/search/results/people" CVScreenId="dac72f89-8458-42e9-a923-a2ccd6c44223" ContentHash="vxjjdITV-kyn1DIXTOrO9g" CvElementArea="497, 157, 46, 36" CvTextArea="510, 168, 20, 13" CvTextArgument="1st" CvType="Button" DesignTimeRectangle="500, 159, 41, 32" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='1st' tag='LABEL' /&gt;" Guid="2f9d7fe7-ac75-4227-915c-2f594042ee77" InformativeScreenshot="23eda162c71d439ab0dcb9707d5cdb9b.jpg" Reference="YbRd4in4IUKFKvmWDSM3UQ/fl0W9i2pe0yUzVfQc5bQmA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Search | LinkedIn' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive" />
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                  </Sequence>
+                </ui:CommentOut.Body>
+              </ui:CommentOut>
+              <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="486,325" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+                <ui:CommentOut.Body>
+                  <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Delay DisplayName="Wait for 1st Connection Results" Duration="00:00:02" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Delay_2" />
+                  </Sequence>
+                </ui:CommentOut.Body>
+              </ui:CommentOut>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Locations Filter" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="486,194" sap2010:WorkflowViewState.IdRef="NClick_4" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Version="V5">
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="linkedin.com/search/results/people" ContentHash="ymvDQosS1Uy26q9GBVlSfA" DesignTimeRectangle="733, 167, 16, 16" ElementType="Icon" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='caret-small' idx='2' parentid='SearchResults_SearchResultsFilterBar' tag='svg' /&gt;" Guid="28503fb4-293c-4919-a89c-33570c141a97" InformativeScreenshot="85e094a9e91a9446724b93497fac3a02.jpg" Reference="YbRd4in4IUKFKvmWDSM3UQ/BDK2fpMAO0CqOn-1t3fglw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Search | LinkedIn' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                </uix:NClick.Target>
+              </uix:NClick>
+              <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Location Search Value" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="486,246" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="SameAsCard" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Text="[LocationSearchValue]" Version="V5">
+                <uix:NTypeInto.Target>
+                  <uix:TargetAnchorable BrowserURL="linkedin.com/search/results/people" ContentHash="iuO4O_E3BUGSXBuHYAjjgg" DesignTimeRectangle="672, 275, 352, 32" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;input' tag='INPUT' /&gt;" Guid="caa9c5fa-fabc-483b-a5f5-7859e766e38d" InformativeScreenshot="46a050a2750eb4f9281f80a895c01ded.jpg" Reference="YbRd4in4IUKFKvmWDSM3UQ/7KW8BXAiJUmrH-f5vsPYGg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Search | LinkedIn' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                </uix:NTypeInto.Target>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </uix:NTypeInto>
+              <Delay DisplayName="Wait for Location Suggestions" Duration="00:00:02" sap:VirtualizedContainerService.HintSize="486,123" sap2010:WorkflowViewState.IdRef="Delay_10">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </Delay>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Select Kuala Lumpur Location" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="486,194" sap2010:WorkflowViewState.IdRef="NClick_5" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Timeout="10000" Version="V5">
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="linkedin.com/search/results/people" CVScreenId="28ef467a-0b05-4bbc-809f-d357fa9eeb26" CvTextArea="656, 424, 354, 22" CvTextArgument="Federal Territory of Kuala Lumpur Malaysia" CvType="Text" DesignTimeRectangle="637, 407, 396, 54" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aria-role='option' tag='DIV' /&gt;" Guid="232edddb-7c78-4e7b-8904-f996ae3f13d4" InformativeScreenshot="ac994f3d4caf141b282ac1d695ae5739.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Search | LinkedIn' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+                    <uix:TargetAnchorable.Anchors>
+                      <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                        <uix:Target CVScreenId="28ef467a-0b05-4bbc-809f-d357fa9eeb26" CvTextArea="652, 376, 172, 21" CvTextArgument="Kuala Lumpur, Malaysial" CvType="Text" DesignTimeRectangle="654, 377, 170, 20" ElementType="InputBox" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;input' tabindex='-1' tag='INPUT' /&gt;" Guid="be98b968-bb41-439f-8395-e8bb0d0b0365" SearchSteps="Selector, CV" />
+                      </scg:List>
+                    </uix:TargetAnchorable.Anchors>
+                  </uix:TargetAnchorable>
+                </uix:NClick.Target>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </uix:NClick>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Apply Location Filter" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="486,194" sap2010:WorkflowViewState.IdRef="NClick_6" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Version="V5">
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="linkedin.com/search/results/people" CVScreenId="be0a18ab-1933-4e66-9b95-a985ed926744" ContentHash="LY9tkCA8vkiF_vnSfOchJA" CvElementArea="919, 603, 107, 35" CvTextArea="930, 612, 83, 15" CvTextArgument="Show results" CvType="Button" DesignTimeRectangle="920, 604, 104, 32" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;a&amp;gt;span' tag='SPAN' /&gt;" Guid="6c7ee6db-c31b-4b53-9760-6538523f5461" InformativeScreenshot="e875a91d0f04aae47a9192f32cc617d9.jpg" Reference="YbRd4in4IUKFKvmWDSM3UQ/RJ9Rupj0gkKEq4wQuCv2QQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Search | LinkedIn' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive" />
+                </uix:NClick.Target>
+              </uix:NClick>
+              <Delay DisplayName="Wait for Filtered Candidate Results" Duration="00:00:02" sap:VirtualizedContainerService.HintSize="486,123" sap2010:WorkflowViewState.IdRef="Delay_4" />
+              <ui:LogMessage DisplayName="Search Filters Applied" sap:VirtualizedContainerService.HintSize="486,175" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;Candidate search filters applied. Category: People | Connection: 1st | Location: &quot; &amp; LocationSearchValue]" />
+              <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Stage 4 Completed" sap:VirtualizedContainerService.HintSize="486,114" sap2010:WorkflowViewState.IdRef="MessageBox_4" Text="[&quot;STAGE 4 COMPLETED&quot; &amp; vbCrLf &amp; vbCrLf &amp;&#xA;&quot;Candidate search filters have been applied automatically.&quot; &amp; vbCrLf &amp; vbCrLf &amp;&#xA;&quot;Category: People&quot; &amp; vbCrLf &amp;&#xA;&quot;Location: &quot; &amp; LocationSearchValue]" />
+            </Sequence>
+            <Sequence DisplayName="5 - Retrieve Candidate Profile List" sap:VirtualizedContainerService.HintSize="486,647" sap2010:WorkflowViewState.IdRef="Sequence_10">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Delay DisplayName="Wait for Candidate Results" Duration="00:00:03" sap:VirtualizedContainerService.HintSize="416,123" sap2010:WorkflowViewState.IdRef="Delay_5">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </Delay>
+              <uix:NExtractDataGeneric x:TypeArguments="sd2:DataTable" ContinueOnError="False" DisplayName="Extract Candidate Search Results" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Name'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column1' Name='ProfileUrl'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;true&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column2' Name='Headline'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column3' Name='Location'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;row exact='1'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;/row&gt;&lt;column exact='1' name='Column0' attr='fulltext' name2='Column1' attr2='href'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='p' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column2' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='p' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column3' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='p' idx='1' /&gt;&lt;webctrl tag='span' idx='1' /&gt;&lt;/column&gt;&lt;/extract&gt;" ExtractedData="[CandidateProfilesDT]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,143" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_1" LimitExtractionTo="Rows" MaximumResults="5" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Version="V5">
+                <uix:NExtractDataGeneric.Target>
+                  <uix:TargetAnchorable BrowserURL="https://www.linkedin.com/search/results/people/?keywords=Frontend%20Developer%2C%20Web%20Application%20Developer%2C%20AngularJS%2C%20React%20Native&amp;origin=FACETED_SEARCH&amp;geoUrn=%5B%22105277928%22%5D" ContentHash="iD1GmgKAXUKIHmsag9aRRQ" DesignTimeRectangle="326, 489, 889, 1595" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aria-role='list' css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;main&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div' tag='DIV' /&gt;" Guid="ccc08e8c-a1e7-4f0b-9a70-40a196667022" InformativeScreenshot="31ea93e07c96dcf6fb70151632cd3f9f.jpg" Reference="YbRd4in4IUKFKvmWDSM3UQ/5tg-n1T9tkCtGXTEVxykgQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Search | LinkedIn' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                </uix:NExtractDataGeneric.Target>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </uix:NExtractDataGeneric>
+              <ui:LogMessage DisplayName="Candidate Profile List Retrieved" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Candidate profile list retrieved successfully. &quot; &amp;&#xA;CandidateProfilesDT.Rows.Count.ToString &amp;&#xA;&quot; candidate profiles captured.&quot;]">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:LogMessage>
+              <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Stage 5 Completed" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="MessageBox_5" Text="[&quot;STAGE 5 COMPLETED&quot; &amp; vbCrLf &amp; vbCrLf &amp;&#xA;&quot;Candidate profile list has been retrieved automatically from LinkedIn.&quot; &amp; vbCrLf &amp; vbCrLf &amp;&#xA;&quot;Position: &quot; &amp; JobTitle &amp; vbCrLf &amp;&#xA;&quot;Candidates Retrieved: &quot; &amp; CandidateProfilesDT.Rows.Count.ToString &amp; vbCrLf &amp; vbCrLf &amp;&#xA;&quot;The retrieved candidates will now proceed to automated screening.&quot;]">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:MessageBox>
+            </Sequence>
+            <Sequence DisplayName="6 - Process Candidate Profiles" sap:VirtualizedContainerService.HintSize="486,281" sap2010:WorkflowViewState.IdRef="Sequence_11">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[CandidateProfilesDT]" DisplayName="Loop Through Candidate Profiles" sap:VirtualizedContainerService.HintSize="452,198" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+                <ui:ForEachRow.Body>
+                  <ActivityAction x:TypeArguments="sd2:DataRow">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="sd2:DataRow" Name="CandidateRow" />
+                    </ActivityAction.Argument>
+                    <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <Assign DisplayName="Get Candidate Name" sap:VirtualizedContainerService.HintSize="520,175" sap2010:WorkflowViewState.IdRef="Assign_12">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[CandidateName]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">[CandidateRow("Name").ToString.Trim()]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <Assign DisplayName="Get Candidate Profile URL" sap:VirtualizedContainerService.HintSize="520,175" sap2010:WorkflowViewState.IdRef="Assign_13">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[CandidateProfileUrl]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">[CandidateRow("ProfileUrl").ToString.Trim()]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <Assign DisplayName="Get Candidate Search Headline" sap:VirtualizedContainerService.HintSize="520,175" sap2010:WorkflowViewState.IdRef="Assign_14">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[CandidateHeadline]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String" xml:space="preserve">[If(
+    CandidateRow.IsNull("Headline") OrElse
+    String.IsNullOrWhiteSpace(CandidateRow("Headline").ToString),
+    String.Empty,
+    CandidateRow("Headline").ToString.Trim()
+)]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <Assign DisplayName="Get Candidate Search Location" sap:VirtualizedContainerService.HintSize="520,175" sap2010:WorkflowViewState.IdRef="Assign_15">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[CandidateLocation]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">[CandidateRow("Location").ToString.Trim()]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <ui:LogMessage DisplayName="Processing Candidate" sap:VirtualizedContainerService.HintSize="520,175" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;Processing candidate: &quot; &amp; CandidateName &amp;&#xA;&quot; | Profile: &quot; &amp; CandidateProfileUrl]" />
+                      <uix:NGoToUrl DisplayName="Go To URL - " sap:VirtualizedContainerService.HintSize="520,123" sap2010:WorkflowViewState.IdRef="NGoToUrl_1" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Url="[CandidateProfileUrl]" Version="V5" />
+                      <Delay DisplayName="Wait for Candidate Profile" Duration="00:00:03" sap:VirtualizedContainerService.HintSize="520,123" sap2010:WorkflowViewState.IdRef="Delay_6" />
+                      <Sequence DisplayName="Load Full Candidate Profile" sap:VirtualizedContainerService.HintSize="520,889" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:RepeatNumberOfTimesX DisplayName="Scroll Through Candidate Profile" sap:VirtualizedContainerService.HintSize="484,549" sap2010:WorkflowViewState.IdRef="RepeatNumberOfTimesX_1" NumberOfTimes="5" StartAt="1">
+                          <ui:RepeatNumberOfTimesX.Body>
+                            <ActivityAction x:TypeArguments="x:Int32">
+                              <ActivityAction.Argument>
+                                <DelegateInArgument x:TypeArguments="x:Int32" Name="CurrentItem" />
+                              </ActivityAction.Argument>
+                              <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,350" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DisplayName="Page Down Candidate Profile" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,290" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_3" InteractionMode="HardwareEvents" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Shortcuts="[d(hk)][k(PgDn)][u(hk)][d(hk)][k(PgDn)][u(hk)][d(hk)][k(PgDn)][u(hk)][d(hk)][k(PgDn)][u(hk)][d(hk)][k(PgDn)][u(hk)][d(hk)][k(PgDn)][u(hk)][d(hk)][k(PgDn)][u(hk)][d(hk)][k(PgDn)][u(hk)][d(hk)][k(PgDn)][u(hk)][d(hk)][k(PgDn)][u(hk)]" Version="V5">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </uix:NKeyboardShortcuts>
+                              </Sequence>
+                            </ActivityAction>
+                          </ui:RepeatNumberOfTimesX.Body>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:RepeatNumberOfTimesX>
+                        <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DisplayName="Return to Top of Candidate Profile" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="484,248" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_4" InteractionMode="HardwareEvents" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Shortcuts="[d(hk)][d(ctrl)][k(Home)][u(ctrl)][u(hk)]" Version="V5" />
+                      </Sequence>
+                      <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="520,325" sap2010:WorkflowViewState.IdRef="CommentOut_3">
+                        <ui:CommentOut.Body>
+                          <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="TEST - Candidate Profile Opened" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="MessageBox_6" Text="[&quot;CANDIDATE PROFILE OPENED&quot; &amp; vbCrLf &amp; vbCrLf &amp;&#xA;&quot;Candidate: &quot; &amp; CandidateName &amp; vbCrLf &amp;&#xA;&quot;Headline: &quot; &amp; CandidateHeadline &amp; vbCrLf &amp;&#xA;&quot;Location: &quot; &amp; CandidateLocation &amp; vbCrLf &amp; vbCrLf &amp;&#xA;&quot;Profile URL:&quot; &amp; vbCrLf &amp;&#xA;CandidateProfileUrl]" />
+                          </Sequence>
+                        </ui:CommentOut.Body>
+                      </ui:CommentOut>
+                      <Sequence DisplayName="7 - Extract Candidate Profile Information" sap:VirtualizedContainerService.HintSize="520,1629" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <uix:NGetText DisplayName="Extract Candidate Experience" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="486,143" sap2010:WorkflowViewState.IdRef="NGetText_1" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" TextString="[CandidateExperienceText]" Version="V5">
+                          <uix:NGetText.Target>
+                            <uix:TargetAnchorable BrowserURL="linkedin.com/in/vysakhc" ContentHash="n7lVIk-Ctke6odaE2l75qA" DesignTimeRectangle="397, 304, 792, 274" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;main&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div' idx='2' tag='DIV' /&gt;" Guid="3476611d-b67c-42d2-820c-bdd87c180799" InformativeScreenshot="727dac0a3d22ea885d6bacd77a5f8e33.jpg" Reference="YbRd4in4IUKFKvmWDSM3UQ/j7g1Ha9_FU2jWf5ZhHnVSQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Vysakh Chenthamarakshan | LinkedIn' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                          </uix:NGetText.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </uix:NGetText>
+                        <uix:NGetText DisplayName="Extract Candidate Education" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="486,143" sap2010:WorkflowViewState.IdRef="NGetText_2" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" TextString="[CandidateEducationText]" Version="V5">
+                          <uix:NGetText.Target>
+                            <uix:TargetAnchorable BrowserURL="linkedin.com/in/vysakhc" ContentHash="uTglcL4wyU--Z1cPMiOSxQ" DesignTimeRectangle="397, 379, 792, 123" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;main&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div' idx='2' tag='DIV' /&gt;" Guid="7b304733-4730-4ee7-9ae9-f683a8d76158" InformativeScreenshot="a20f75d68eda55e64675d32468b82f81.jpg" Reference="YbRd4in4IUKFKvmWDSM3UQ/exVvfD47DEOA-6a5_YCdOQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Vysakh Chenthamarakshan | LinkedIn' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                          </uix:NGetText.Target>
+                        </uix:NGetText>
+                        <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Show All Skills" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="486,194" sap2010:WorkflowViewState.IdRef="NClick_7" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Version="V5">
+                          <uix:NClick.Target>
+                            <uix:TargetAnchorable BrowserURL="linkedin.com/in/sayaamiruladli" CVScreenId="7df61f90-fe0c-4206-98c4-e753ceba6585" ContentHash="ZGnpiziIqUef0Z8JhgMpSw" CvTextArea="726, 666, 64, 16" CvTextArgument="Show all" CvType="Text" DesignTimeRectangle="325, 991, 891, 36" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;main&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;a&amp;gt;span' tag='SPAN' /&gt;" Guid="240cafc4-b80a-4014-b6a2-188da2839785" InformativeScreenshot="9ea23f69a1d734edcd340056c071b7f7.jpg" Reference="YbRd4in4IUKFKvmWDSM3UQ/QTTa1iuD9k22ft3ArfP6JQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Amirul Adli | LinkedIn' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+                              <uix:TargetAnchorable.Anchors>
+                                <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                  <uix:Target CVScreenId="6ad275ea-84b6-4793-b668-79751a09b6eb" CvTextArea="726, 666, 64, 16" CvTextArgument="Show all" CvType="Text" DesignTimeRectangle="727, 1000, 63, 16" ElementType="Text" Guid="2e6836bc-2a0e-42e4-8623-cb64793d59fd" SearchSteps="CV" TargetType="ComputerVisionBased" />
+                                </scg:List>
+                              </uix:TargetAnchorable.Anchors>
+                            </uix:TargetAnchorable>
+                          </uix:NClick.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </uix:NClick>
+                        <Delay DisplayName="Wait for All Skills" Duration="00:00:02" sap:VirtualizedContainerService.HintSize="486,123" sap2010:WorkflowViewState.IdRef="Delay_7" />
+                        <uix:NExtractDataGeneric x:TypeArguments="sd2:DataTable" ContinueOnError="True" DisplayName="Extract Candidate Skill Names" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Skill'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;column exact='1' name='Column0' attr='fulltext'&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='p' idx='1' /&gt;&lt;webctrl tag='span' idx='1' /&gt;&lt;/column&gt;&lt;/extract&gt;" ExtractedData="[CandidateSkillsDT]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="486,143" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_2" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Version="V5">
+                          <uix:NExtractDataGeneric.Target>
+                            <uix:TargetAnchorable BrowserURL="https://www.linkedin.com/in/vysakhc/details/skills/" ContentHash="3CDRQPPNf0OB-vsHj_fAZw" DesignTimeRectangle="255, 232, 990, 1459" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;main&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div' tag='DIV' /&gt;" Guid="8ac34736-37b8-4020-a46b-d528ee308c0e" InformativeScreenshot="546a136993ab07543ecb357ae9961a23.jpg" Reference="YbRd4in4IUKFKvmWDSM3UQ/6yPrjVABnE6U1nG3Uc7jVQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Vysakh Chenthamarakshan | LinkedIn' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                          </uix:NExtractDataGeneric.Target>
+                        </uix:NExtractDataGeneric>
+                        <Assign DisplayName="Combine Candidate Skill Names" sap:VirtualizedContainerService.HintSize="486,175" sap2010:WorkflowViewState.IdRef="Assign_17">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[CandidateSkillsText]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String" xml:space="preserve">[String.Join(
+    ", ",
+    CandidateSkillsDT.AsEnumerable().
+        Select(Function(row) row("Skill").ToString.Trim()).
+        Where(Function(skill) Not String.IsNullOrWhiteSpace(skill))
+)]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="486,345" sap2010:WorkflowViewState.IdRef="CommentOut_4">
+                          <ui:CommentOut.Body>
+                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,194" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <uix:NGetText DisplayName="Extract Candidate Skills" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,134" sap2010:WorkflowViewState.IdRef="NGetText_3" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" TextString="[CandidateSkillsText]" Version="V5">
+                                <uix:NGetText.Target>
+                                  <uix:TargetAnchorable BrowserURL="linkedin.com/in/vysakhc" ContentHash="QwWSQFcSIkaM_NOdN9-Vjw" DesignTimeRectangle="397, 312, 792, 193" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;main&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div' idx='9' tag='DIV' /&gt;" Guid="21463e65-21a5-4514-9a0f-5dc74b6f7a3e" InformativeScreenshot="8b990d4d7022e75b376e3192b37be468.jpg" Reference="YbRd4in4IUKFKvmWDSM3UQ/oVXMcqUZM0K3-Os8hvekMA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Vysakh Chenthamarakshan | LinkedIn' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                                </uix:NGetText.Target>
+                              </uix:NGetText>
+                            </Sequence>
+                          </ui:CommentOut.Body>
+                        </ui:CommentOut>
+                        <Assign DisplayName="Combine Candidate Profile Information" sap:VirtualizedContainerService.HintSize="486,175" sap2010:WorkflowViewState.IdRef="Assign_16">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[CandidateFullProfileText]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String" xml:space="preserve">[String.Join(
+    " ",
+    {
+        CandidateHeadline,
+        CandidateExperienceText,
+        CandidateEducationText,
+        CandidateSkillsText
+    }
+)]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <ui:LogMessage DisplayName="Candidate Profile Information Extracted" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[&quot;Candidate profile information extracted for: &quot; &amp;&#xA;CandidateName]" />
+                        <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="TEST - Extracted Candidate Information" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="MessageBox_7" Text="[&quot;CANDIDATE INFORMATION EXTRACTED&quot; &amp; vbCrLf &amp; vbCrLf &amp;&#xA;&quot;Candidate: &quot; &amp; CandidateName &amp; vbCrLf &amp; vbCrLf &amp;&#xA;&quot;EXPERIENCE:&quot; &amp; vbCrLf &amp;&#xA;CandidateExperienceText &amp; vbCrLf &amp; vbCrLf &amp;&#xA;&quot;EDUCATION:&quot; &amp; vbCrLf &amp;&#xA;CandidateEducationText &amp; vbCrLf &amp; vbCrLf &amp;&#xA;&quot;SKILLS:&quot; &amp; vbCrLf &amp;&#xA;CandidateSkillsText]" />
+                      </Sequence>
+                    </Sequence>
+                  </ActivityAction>
+                </ui:ForEachRow.Body>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:ForEachRow>
+            </Sequence>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.OCREngine>
+        <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+          <ActivityFunc.Argument>
+            <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+          </ActivityFunc.Argument>
+        </ActivityFunc>
+      </uix:NApplicationCard.OCREngine>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-9, -9, 1938, 1038" BrowserType="Chrome" ContentHash="PABHbA72qE-6m38GifJgfg" IconBase64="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" InformativeScreenshot="414316e86fe62dd40fcb59d469f411a0.jpg" Reference="YbRd4in4IUKFKvmWDSM3UQ/gpvty3I98EmBbHq_MRZoOw" Selector="&lt;html app='chrome.exe' title='Feed | LinkedIn' /&gt;" Url="https://www.linkedin.com/feed/" Version="V3">
+          <uix:TargetApp.Arguments>
+            <InArgument x:TypeArguments="x:String" />
+          </uix:TargetApp.Arguments>
+          <uix:TargetApp.WorkingDirectory>
+            <InArgument x:TypeArguments="x:String" />
+          </uix:TargetApp.WorkingDirectory>
+        </uix:TargetApp>
+      </uix:NApplicationCard.TargetApp>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

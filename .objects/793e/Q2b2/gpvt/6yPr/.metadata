@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Extract Candidate Skill Names",
+  "Type": "Element",
+  "Id": "6yPrjVABnE6U1nG3Uc7jVQ",
+  "Reference": "YbRd4in4IUKFKvmWDSM3UQ/6yPrjVABnE6U1nG3Uc7jVQ",
+  "ParentRef": "YbRd4in4IUKFKvmWDSM3UQ/gpvty3I98EmBbHq_MRZoOw",
+  "Created": "2026-08-24T15:03:56.1881045Z",
+  "Updated": "2026-08-24T15:03:56.1881045Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

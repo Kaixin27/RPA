@@ -1,0 +1,33 @@
+{
+  "DisplayName": "Main",
+  "Tooltip": null,
+  "HelpLink": null,
+  "Color": null,
+  "OriginalIconFileName": null,
+  "Arguments": [
+    {
+      "Name": "in_TrackerExcelPath",
+      "DisplayName": "in_TrackerExcelPath",
+      "Category": null,
+      "Tooltip": null,
+      "Placeholder": "Data\\RecruitmentTracker.xlsx",
+      "Widget": null,
+      "IsRequired": false,
+      "IsPrincipal": true,
+      "ArgumentType": 0,
+      "DataSourceItems": null
+    },
+    {
+      "Name": "in_HiringRequestPdfPath",
+      "DisplayName": "in_HiringRequestPdfPath",
+      "Category": null,
+      "Tooltip": null,
+      "Placeholder": "Data\\Hiring_Request_Form_HR-2026-001.pdf",
+      "Widget": null,
+      "IsRequired": false,
+      "IsPrincipal": true,
+      "ArgumentType": 0,
+      "DataSourceItems": null
+    }
+  ]
+}

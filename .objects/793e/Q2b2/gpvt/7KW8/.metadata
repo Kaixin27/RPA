@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Type Location Search Value",
+  "Type": "Element",
+  "TaxonomyType": "Input",
+  "Id": "7KW8BXAiJUmrH-f5vsPYGg",
+  "Reference": "YbRd4in4IUKFKvmWDSM3UQ/7KW8BXAiJUmrH-f5vsPYGg",
+  "ParentRef": "YbRd4in4IUKFKvmWDSM3UQ/gpvty3I98EmBbHq_MRZoOw",
+  "Created": "2026-08-24T08:22:53.3178551Z",
+  "Updated": "2026-08-24T08:22:53.3178551Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

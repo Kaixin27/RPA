@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Extract Candidate Experience",
+  "Type": "Element",
+  "Id": "j7g1Ha9_FU2jWf5ZhHnVSQ",
+  "Reference": "YbRd4in4IUKFKvmWDSM3UQ/j7g1Ha9_FU2jWf5ZhHnVSQ",
+  "ParentRef": "YbRd4in4IUKFKvmWDSM3UQ/gpvty3I98EmBbHq_MRZoOw",
+  "Created": "2026-08-24T14:21:31.4216721Z",
+  "Updated": "2026-08-24T14:21:31.4216721Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

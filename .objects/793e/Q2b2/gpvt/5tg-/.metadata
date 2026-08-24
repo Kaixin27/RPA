@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Extract Candidate Search Results",
+  "Type": "Element",
+  "Id": "5tg-n1T9tkCtGXTEVxykgQ",
+  "Reference": "YbRd4in4IUKFKvmWDSM3UQ/5tg-n1T9tkCtGXTEVxykgQ",
+  "ParentRef": "YbRd4in4IUKFKvmWDSM3UQ/gpvty3I98EmBbHq_MRZoOw",
+  "Created": "2026-08-24T13:19:48.4520335Z",
+  "Updated": "2026-08-24T13:19:48.4520335Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
