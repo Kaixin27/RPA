@@ -850,6 +850,171 @@
                                 </sap:WorkflowViewStateService.ViewState>
                               </uix:NClick>
                               <Delay DisplayName="Wait for All Skills" Duration="00:00:02" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Delay_7" />
+                              <Sequence DisplayName="Load Full Candidate Skills List" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                                <Sequence.Variables>
+                                  <Variable x:TypeArguments="x:Int32" Name="SkillsPreviousScrollY" />
+                                  <Variable x:TypeArguments="x:Int32" Name="SkillsPreviousPageHeight" />
+                                  <Variable x:TypeArguments="x:Int32" Name="SkillsCurrentScrollY" />
+                                  <Variable x:TypeArguments="x:Int32" Name="SkillsCurrentPageHeight" />
+                                  <Variable x:TypeArguments="x:Int32" Name="SkillsScrollStableCount" />
+                                  <Variable x:TypeArguments="x:String" Name="SkillsScrollMeasureText" />
+                                </Sequence.Variables>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <uix:NInjectJsScript DisplayName="Measure Initial Skills Scroll Position" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="NInjectJsScript_4" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" ScriptCode="function (element, input) { var h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight); var y = window.pageYOffset || document.documentElement.scrollTop; return y + '|' + h; }" Version="V5">
+                                  <uix:NInjectJsScript.ScriptOutput>
+                                    <OutArgument x:TypeArguments="x:String">
+                                      <VisualBasicReference x:TypeArguments="x:String" ExpressionText="SkillsScrollMeasureText" />
+                                    </OutArgument>
+                                  </uix:NInjectJsScript.ScriptOutput>
+                                </uix:NInjectJsScript>
+                                <Assign x:TypeArguments="x:Int32" DisplayName="Set Initial Previous Skills Scroll Y" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Assign_28">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Int32">
+                                      <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="SkillsPreviousScrollY" />
+                                    </OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Int32">
+                                      <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="CInt(SkillsScrollMeasureText.Split(&quot;|&quot;c)(0))" />
+                                    </InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign x:TypeArguments="x:Int32" DisplayName="Set Initial Previous Skills Page Height" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Assign_29">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Int32">
+                                      <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="SkillsPreviousPageHeight" />
+                                    </OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Int32">
+                                      <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="CInt(SkillsScrollMeasureText.Split(&quot;|&quot;c)(1))" />
+                                    </InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <ui:InterruptibleWhile DisplayName="Scroll Through Skills List Until Bottom" sap:VirtualizedContainerService.HintSize="484,549" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_2" MaxIterations="80">
+                                  <ui:InterruptibleWhile.Condition>
+                                    <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="SkillsScrollStableCount &lt; 4" />
+                                  </ui:InterruptibleWhile.Condition>
+                                  <ui:InterruptibleWhile.Body>
+                                    <Sequence DisplayName="Skills Scroll Iteration" sap:VirtualizedContainerService.HintSize="450,350" sap2010:WorkflowViewState.IdRef="Sequence_24">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <uix:NMouseScroll Direction="Down" DisplayName="Scroll Skills List Down" HealingAgentBehavior="SameAsCard" InteractionMode="DebuggerApi" MovementUnits="20" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" sap:VirtualizedContainerService.HintSize="416,290" sap2010:WorkflowViewState.IdRef="NMouseScroll_2" Version="V5" />
+                                      <Delay DisplayName="Wait for Skills Lazy Loading" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Delay_21">
+                                        <Delay.Duration>
+                                          <InArgument x:TypeArguments="s:TimeSpan">
+                                            <VisualBasicValue x:TypeArguments="s:TimeSpan" ExpressionText="TimeSpan.FromSeconds(2)" />
+                                          </InArgument>
+                                        </Delay.Duration>
+                                      </Delay>
+                                      <uix:NInjectJsScript DisplayName="Measure Skills Scroll Position" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="NInjectJsScript_5" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" ScriptCode="function (element, input) { var h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight); var y = window.pageYOffset || document.documentElement.scrollTop; return y + '|' + h; }" Version="V5">
+                                        <uix:NInjectJsScript.ScriptOutput>
+                                          <OutArgument x:TypeArguments="x:String">
+                                            <VisualBasicReference x:TypeArguments="x:String" ExpressionText="SkillsScrollMeasureText" />
+                                          </OutArgument>
+                                        </uix:NInjectJsScript.ScriptOutput>
+                                      </uix:NInjectJsScript>
+                                      <Assign x:TypeArguments="x:Int32" DisplayName="Read Current Skills Scroll Y" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Assign_30">
+                                        <Assign.To>
+                                          <OutArgument x:TypeArguments="x:Int32">
+                                            <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="SkillsCurrentScrollY" />
+                                          </OutArgument>
+                                        </Assign.To>
+                                        <Assign.Value>
+                                          <InArgument x:TypeArguments="x:Int32">
+                                            <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="CInt(SkillsScrollMeasureText.Split(&quot;|&quot;c)(0))" />
+                                          </InArgument>
+                                        </Assign.Value>
+                                      </Assign>
+                                      <Assign x:TypeArguments="x:Int32" DisplayName="Read Current Skills Page Height" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Assign_31">
+                                        <Assign.To>
+                                          <OutArgument x:TypeArguments="x:Int32">
+                                            <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="SkillsCurrentPageHeight" />
+                                          </OutArgument>
+                                        </Assign.To>
+                                        <Assign.Value>
+                                          <InArgument x:TypeArguments="x:Int32">
+                                            <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="CInt(SkillsScrollMeasureText.Split(&quot;|&quot;c)(1))" />
+                                          </InArgument>
+                                        </Assign.Value>
+                                      </Assign>
+                                      <If DisplayName="Did Skills List Move or Grow?" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="If_11">
+                                        <If.Condition>
+                                          <InArgument x:TypeArguments="x:Boolean">
+                                            <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="(SkillsCurrentScrollY &gt; SkillsPreviousScrollY) OrElse (SkillsCurrentPageHeight &gt; SkillsPreviousPageHeight)" />
+                                          </InArgument>
+                                        </If.Condition>
+                                        <If.Then>
+                                          <Sequence DisplayName="Then">
+                                            <Assign x:TypeArguments="x:Int32" DisplayName="Reset Skills Stable Count" sap2010:WorkflowViewState.IdRef="Assign_32">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:Int32">
+                                                  <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="SkillsScrollStableCount" />
+                                                </OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:Int32">
+                                                  <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="0" />
+                                                </InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                          </Sequence>
+                                        </If.Then>
+                                        <If.Else>
+                                          <Sequence DisplayName="Else">
+                                            <Assign x:TypeArguments="x:Int32" DisplayName="Increment Skills Stable Count" sap2010:WorkflowViewState.IdRef="Assign_33">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:Int32">
+                                                  <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="SkillsScrollStableCount" />
+                                                </OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:Int32">
+                                                  <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="SkillsScrollStableCount + 1" />
+                                                </InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                          </Sequence>
+                                        </If.Else>
+                                      </If>
+                                      <Assign x:TypeArguments="x:Int32" DisplayName="Update Previous Skills Scroll Y" sap2010:WorkflowViewState.IdRef="Assign_34">
+                                        <Assign.To>
+                                          <OutArgument x:TypeArguments="x:Int32">
+                                            <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="SkillsPreviousScrollY" />
+                                          </OutArgument>
+                                        </Assign.To>
+                                        <Assign.Value>
+                                          <InArgument x:TypeArguments="x:Int32">
+                                            <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="SkillsCurrentScrollY" />
+                                          </InArgument>
+                                        </Assign.Value>
+                                      </Assign>
+                                      <Assign x:TypeArguments="x:Int32" DisplayName="Update Previous Skills Page Height" sap2010:WorkflowViewState.IdRef="Assign_35">
+                                        <Assign.To>
+                                          <OutArgument x:TypeArguments="x:Int32">
+                                            <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="SkillsPreviousPageHeight" />
+                                          </OutArgument>
+                                        </Assign.To>
+                                        <Assign.Value>
+                                          <InArgument x:TypeArguments="x:Int32">
+                                            <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="SkillsCurrentPageHeight" />
+                                          </InArgument>
+                                        </Assign.Value>
+                                      </Assign>
+                                    </Sequence>
+                                  </ui:InterruptibleWhile.Body>
+                                </ui:InterruptibleWhile>
+                                <uix:NInjectJsScript DisplayName="Return to Top of Skills List" sap:VirtualizedContainerService.HintSize="484,248" sap2010:WorkflowViewState.IdRef="NInjectJsScript_6" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" ScriptCode="function (element, input) { window.scrollTo(0, 0); return ''; }" Version="V5" />
+                              </Sequence>
                               <uix:NExtractDataGeneric x:TypeArguments="sd2:DataTable" ContinueOnError="True" DisplayName="Extract Candidate Skill Names" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Skill'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;column exact='1' name='Column0' attr='fulltext'&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='p' idx='1' /&gt;&lt;webctrl tag='span' idx='1' /&gt;&lt;/column&gt;&lt;/extract&gt;" ExtractedData="[CandidateSkillsDT]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,143" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_2" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Version="V5">
                                 <uix:NExtractDataGeneric.Target>
                                   <uix:TargetAnchorable BrowserURL="https://www.linkedin.com/in/vysakhc/details/skills/" DesignTimeRectangle="255, 232, 990, 1459" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;main&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div' tag='DIV' /&gt;" Guid="8ac34736-37b8-4020-a46b-d528ee308c0e" InformativeScreenshot="546a136993ab07543ecb357ae9961a23.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Vysakh Chenthamarakshan | LinkedIn' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
