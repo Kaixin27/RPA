@@ -1,0 +1,13 @@
+﻿{
+  "Name": "TODO Indicate — Step 7 Type Candidate Email into To Field",
+  "Type": "Element",
+  "Id": "Dco08ACaj0WRh2pLfdB9ug",
+  "Reference": "KuJrP5gw1EG3gsRstAZMTA/Dco08ACaj0WRh2pLfdB9ug",
+  "ParentRef": "KuJrP5gw1EG3gsRstAZMTA/Q4FNs2ytF06LRpFTgP1Liw",
+  "Created": "2026-08-25T17:27:06.5908461Z",
+  "Updated": "2026-08-25T17:27:06.5908461Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

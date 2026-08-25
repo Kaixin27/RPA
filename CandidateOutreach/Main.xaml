@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Main" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:sdt="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:sd2="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
       <x:String>System.Activities</x:String>
@@ -25,6 +25,15 @@
       <x:String>System.Windows.Markup</x:String>
       <x:String>GlobalVariablesNamespace</x:String>
       <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -53,11 +62,24 @@
       <AssemblyReference>UiPath.System.Activities</AssemblyReference>
       <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
       <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Candidate Outreach - Main Process" sap:VirtualizedContainerService.HintSize="762.8000000000001,617.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Candidate Outreach - Main Process" sap:VirtualizedContainerService.HintSize="1141,5302" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
-      <Variable x:TypeArguments="sdt:DataTable" Name="CandidatesDT" />
+      <Variable x:TypeArguments="sd2:DataTable" Name="CandidatesDT" />
       <Variable x:TypeArguments="x:String" Name="EmailTemplateRawText" />
       <Variable x:TypeArguments="x:String" Name="EmailSubjectTemplate" />
       <Variable x:TypeArguments="x:String" Name="EmailBodyTemplate" />
@@ -67,54 +89,278 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="STAGE 1 - Open Outlook Application" IsDisplayNameAuto="False" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="451.2,594.4" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" OpenMode="IfNotOpen" ScopeGuid="bf8e2992-e9f3-4234-8261-c612048f2f2c" Version="V2">
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="TODO Indicate — Use ApplicationBrowser (Outlo" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="602,5279" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" OpenMode="IfNotOpen" ScopeGuid="bf8e2992-e9f3-4234-8261-c612048f2f2c" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Outlook Session" sap:VirtualizedContainerService.HintSize="449.6,348" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Outlook Session" sap:VirtualizedContainerService.HintSize="600,5032" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:LogMessage DisplayName="Log Message - Stage 1 Complete" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;STAGE 1 complete: Outlook application opened/attached successfully.&quot;]" />
-            <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Candidate Outreach" DisplayName="Message Box - Stage 1 Complete" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[&quot;STAGE 1 complete: Outlook application opened/attached successfully.&quot;]" />
-
-            <ui:ReadRange AddHeaders="True" DataTable="[CandidatesDT]" DisplayName="STAGE 2 - Read Recruitment Tracker Excel" Range="A4" SheetName="Recruitment Tracker" WorkbookPath="C:\RPA2\CandidateSourcingAndScreening\Data\RecruitmentTracker.xlsx" sap2010:WorkflowViewState.IdRef="ReadRange_1" />
-            <ui:LogMessage DisplayName="Log Message - Stage 2 Complete" Level="Info" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[$&quot;STAGE 2 complete: {CandidatesDT.Rows.Count} candidate(s) loaded from Recruitment Tracker.&quot;]" />
-            <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Candidate Outreach" DisplayName="Message Box - Stage 2 Complete" sap2010:WorkflowViewState.IdRef="MessageBox_2" Text="[$&quot;STAGE 2 complete: {CandidatesDT.Rows.Count} candidate(s) loaded from Recruitment Tracker.&quot;]" />
-
-            <ui:ReadTextFile Content="[EmailTemplateRawText]" DisplayName="STAGE 3 - Open Predefined Email Template" File="{x:Null}" FileName="Data\EmailTemplate.txt" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />
-            <Assign x:TypeArguments="x:String" DisplayName="Extract Subject Template" sap2010:WorkflowViewState.IdRef="Assign_1">
-              <Assign.To>
-                <OutArgument x:TypeArguments="x:String">[EmailSubjectTemplate]</OutArgument>
-              </Assign.To>
-              <Assign.Value>
-                <InArgument x:TypeArguments="x:String">[EmailTemplateRawText.Replace(vbCrLf, vbLf).Split(vbLf)(0).Replace("Subject: ", "").Trim()]</InArgument>
-              </Assign.Value>
-            </Assign>
-            <Assign x:TypeArguments="x:String" DisplayName="Extract Body Template" sap2010:WorkflowViewState.IdRef="Assign_2">
-              <Assign.To>
-                <OutArgument x:TypeArguments="x:String">[EmailBodyTemplate]</OutArgument>
-              </Assign.To>
-              <Assign.Value>
-                <InArgument x:TypeArguments="x:String">[String.Join(vbCrLf, EmailTemplateRawText.Replace(vbCrLf, vbLf).Split(vbLf).Skip(2))]</InArgument>
-              </Assign.Value>
-            </Assign>
-            <ui:LogMessage DisplayName="Log Message - Stage 3 Complete" Level="Info" sap2010:WorkflowViewState.IdRef="LogMessage_3" Message="[$&quot;STAGE 3 complete: Email template loaded and parsed.{vbCrLf}Subject template: {EmailSubjectTemplate}&quot;]" />
-            <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Candidate Outreach" DisplayName="Message Box - Stage 3 Complete" sap2010:WorkflowViewState.IdRef="MessageBox_3" Text="[$&quot;STAGE 3 complete: Email template loaded and parsed.{vbCrLf}Subject template: {EmailSubjectTemplate}&quot;]" />
-
-            <ui:ForEachRow DataTable="[CandidatesDT]" DisplayName="STAGE 4 - Process Each Candidate (not yet implemented)" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+            <ui:LogMessage DisplayName="Log Message - Stage 1 Complete" sap:VirtualizedContainerService.HintSize="566,57" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;STAGE 1 complete: Outlook application opened/attached successfully.&quot;]">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:LogMessage>
+            <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Candidate Outreach" DisplayName="Message Box - Stage 1 Complete" sap:VirtualizedContainerService.HintSize="566,57" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[&quot;STAGE 1 complete: Outlook application opened/attached successfully.&quot;]">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:MessageBox>
+            <ui:ReadRange AddHeaders="True" DataTable="[CandidatesDT]" DisplayName="STAGE 2 - Read Recruitment Tracker Excel" sap:VirtualizedContainerService.HintSize="566,57" sap2010:WorkflowViewState.IdRef="ReadRange_1" Range="A4" SheetName="Recruitment Tracker" WorkbookPath="C:\RPA2\CandidateSourcingAndScreening\Data\RecruitmentTracker.xlsx">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:ReadRange>
+            <ui:LogMessage DisplayName="Log Message - Stage 2 Complete" sap:VirtualizedContainerService.HintSize="566,57" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[$&quot;STAGE 2 complete: {CandidatesDT.Rows.Count} candidate(s) loaded from Recruitment Tracker.&quot;]">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:LogMessage>
+            <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Candidate Outreach" DisplayName="Message Box - Stage 2 Complete" sap:VirtualizedContainerService.HintSize="566,57" sap2010:WorkflowViewState.IdRef="MessageBox_2" Text="[$&quot;STAGE 2 complete: {CandidatesDT.Rows.Count} candidate(s) loaded from Recruitment Tracker.&quot;]">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:MessageBox>
+            <ui:ReadTextFile File="{x:Null}" Content="[EmailTemplateRawText]" DisplayName="STAGE 3 - Open Predefined Email Template" FileName="Data\EmailTemplate.txt" sap:VirtualizedContainerService.HintSize="566,57" sap2010:WorkflowViewState.IdRef="ReadTextFile_1">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:ReadTextFile>
+            <Assign x:TypeArguments="x:String" DisplayName="Extract Subject Template" sap:VirtualizedContainerService.HintSize="566,54" sap2010:WorkflowViewState.IdRef="Assign_1" To="[EmailSubjectTemplate]" Value="[EmailTemplateRawText.Replace(vbCrLf, vbLf).Split(vbLf)(0).Replace(&quot;Subject: &quot;, &quot;&quot;).Trim()]" />
+            <Assign x:TypeArguments="x:String" DisplayName="Extract Body Template" sap:VirtualizedContainerService.HintSize="566,54" sap2010:WorkflowViewState.IdRef="Assign_2" To="[EmailBodyTemplate]" Value="[String.Join(vbCrLf, EmailTemplateRawText.Replace(vbCrLf, vbLf).Split(vbLf).Skip(2))]" />
+            <ui:LogMessage DisplayName="Log Message - Stage 3 Complete" sap:VirtualizedContainerService.HintSize="566,57" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[$&quot;STAGE 3 complete: Email template loaded and parsed.{vbCrLf}Subject template: {EmailSubjectTemplate}&quot;]">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:LogMessage>
+            <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Candidate Outreach" DisplayName="Message Box - Stage 3 Complete" sap:VirtualizedContainerService.HintSize="566,57" sap2010:WorkflowViewState.IdRef="MessageBox_3" Text="[$&quot;STAGE 3 complete: Email template loaded and parsed.{vbCrLf}Subject template: {EmailSubjectTemplate}&quot;]">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:MessageBox>
+            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[CandidatesDT]" DisplayName="STAGE 4 - Process Each Candidate (not yet implemented)" sap:VirtualizedContainerService.HintSize="566,4408" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
               <ui:ForEachRow.Body>
-                <ActivityAction x:TypeArguments="sdt:DataRow">
+                <ActivityAction x:TypeArguments="sd2:DataRow">
                   <ActivityAction.Argument>
-                    <DelegateInArgument x:TypeArguments="sdt:DataRow" Name="CurrentRow" />
+                    <DelegateInArgument x:TypeArguments="sd2:DataRow" Name="CurrentRow" />
                   </ActivityAction.Argument>
-                  <Sequence DisplayName="Per-Candidate Outreach (not yet implemented)" sap2010:WorkflowViewState.IdRef="Sequence_3" />
+                  <Sequence DisplayName="Per-Candidate Outreach (not yet implemented)" sap:VirtualizedContainerService.HintSize="564,4235" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                    <Sequence.Variables>
+                      <Variable x:TypeArguments="x:String" Name="CandidateEmailSubject" />
+                      <Variable x:TypeArguments="x:String" Name="CandidateEmailBody" />
+                      <Variable x:TypeArguments="x:String" Name="JobDescriptionPdfPath" />
+                    </Sequence.Variables>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Assign x:TypeArguments="x:String" DisplayName="Step 4 - Replace [Candidate Name] in Subject" sap:VirtualizedContainerService.HintSize="530,54" sap2010:WorkflowViewState.IdRef="Assign_3" To="[CandidateEmailSubject]" Value="[EmailSubjectTemplate.Replace(&quot;[Candidate Name]&quot;, CurrentRow(&quot;Candidate Name&quot;).ToString().Trim())]" />
+                    <Assign x:TypeArguments="x:String" DisplayName="Step 4 - Replace [Candidate Name] in Body" sap:VirtualizedContainerService.HintSize="530,54" sap2010:WorkflowViewState.IdRef="Assign_4" To="[CandidateEmailBody]" Value="[EmailBodyTemplate.Replace(&quot;[Candidate Name]&quot;, CurrentRow(&quot;Candidate Name&quot;).ToString().Trim())]" />
+                    <ui:LogMessage DisplayName="Log Message - Step 4 Complete" sap:VirtualizedContainerService.HintSize="530,57" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[$&quot;Step 4 complete for '{CurrentRow(&quot;Candidate Name&quot;)}': Candidate Name placeholder replaced.&quot;]">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:LogMessage>
+                    <Assign x:TypeArguments="x:String" DisplayName="Step 5 - Replace [Position] in Subject" sap:VirtualizedContainerService.HintSize="530,54" sap2010:WorkflowViewState.IdRef="Assign_5" To="[CandidateEmailSubject]" Value="[CandidateEmailSubject.Replace(&quot;[Position]&quot;, CurrentRow(&quot;Position&quot;).ToString().Trim())]" />
+                    <Assign x:TypeArguments="x:String" DisplayName="Step 5 - Replace [Position] in Body" sap:VirtualizedContainerService.HintSize="530,54" sap2010:WorkflowViewState.IdRef="Assign_6" To="[CandidateEmailBody]" Value="[CandidateEmailBody.Replace(&quot;[Position]&quot;, CurrentRow(&quot;Position&quot;).ToString().Trim())]" />
+                    <ui:LogMessage DisplayName="Log Message - Step 5 Complete" sap:VirtualizedContainerService.HintSize="530,57" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[$&quot;Step 5 complete for '{CurrentRow(&quot;Candidate Name&quot;)}': Position placeholder replaced.{vbCrLf}Subject: {CandidateEmailSubject}&quot;]">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:LogMessage>
+                    <Assign x:TypeArguments="x:String" DisplayName="Step 6 - Resolve Job Description PDF Path" sap:VirtualizedContainerService.HintSize="530,54" sap2010:WorkflowViewState.IdRef="Assign_7" To="[JobDescriptionPdfPath]" Value="[Directory.GetFiles(&quot;Data&quot;, &quot;*_&quot; &amp; CurrentRow(&quot;Hiring Request ID&quot;).ToString().Trim() &amp; &quot;.pdf&quot;).FirstOrDefault()]" />
+                    <If Condition="[String.IsNullOrEmpty(JobDescriptionPdfPath)]" DisplayName="Step 6 - Check Job Description PDF Found" sap:VirtualizedContainerService.HintSize="530,57" sap2010:WorkflowViewState.IdRef="If_1">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <If.Then>
+                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:LogMessage DisplayName="Log Message - Step 6 PDF Not Found" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_6a" Level="Warn" Message="[$&quot;Step 6 warning for '{CurrentRow(&quot;Candidate Name&quot;)}': no job description PDF found in Data folder for Hiring Request ID '{CurrentRow(&quot;Hiring Request ID&quot;)}'. Email will be sent without an attachment.&quot;]" />
+                        </Sequence>
+                      </If.Then>
+                      <If.Else>
+                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:LogMessage DisplayName="Log Message - Step 6 Complete" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_6b" Level="Info" Message="[$&quot;Step 6 complete for '{CurrentRow(&quot;Candidate Name&quot;)}': job description PDF resolved -&gt; {JobDescriptionPdfPath}&quot;]" />
+                        </Sequence>
+                      </If.Else>
+                    </If>
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="TODO Indicate — Step 7: Click New Email" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="530,194" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="bf8e2992-e9f3-4234-8261-c612048f2f2c" Version="V5">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable ContentHash="X8filAdmmku5BYrSxroREg" DesignTimeRectangle="84, 118, 134, 40" ElementType="Button" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;wnd aaname='Mail - Kai Xin - Outlook - Web content' cls='Chrome_WidgetWin_1' title='Mail - Kai Xin - Outlook' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:title='fuzzy' fuzzylevel:title='0.0' /&gt;&lt;ctrl name='Mail - Kai Xin - Outlook' role='document' matching:name='fuzzy' fuzzylevel:name='0.0' /&gt;&lt;ctrl name='Ribbon' role='pane' matching:name='fuzzy' fuzzylevel:name='0.0' /&gt;&lt;ctrl name='Home' role='property page' matching:name='fuzzy' fuzzylevel:name='0.0' /&gt;&lt;ctrl name='Move &amp;amp; delete' role='grouping' matching:name='fuzzy' fuzzylevel:name='0.0' /&gt;&lt;ctrl name='New mail' role='push button' automationid='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:automationid='fuzzy' fuzzylevel:automationid='0.0' check:text='New mail' /&gt;" Guid="db13c56e-546d-4e7a-b42c-962eb363a7c7" InformativeScreenshot="43edf45911d0aa25970dd6bed0696e99.jpg" Reference="KuJrP5gw1EG3gsRstAZMTA/ek2kaIPN8ECLIsG1Cycf1A" ScopeSelectorArgument="&lt;wnd app='olk.exe' appid='Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows' title='Mail - Kai Xin - Outlook' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                              <uix:Target DesignTimeRectangle="129, 126, 73, 24" ElementType="Text" FuzzySelectorArgument="&lt;wnd aaname='Mail - Kai Xin - Outlook - Web content' cls='Chrome_WidgetWin_1' title='Mail - Kai Xin - Outlook' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:title='fuzzy' fuzzylevel:title='0.0' /&gt;&lt;ctrl name='Mail - Kai Xin - Outlook' role='document' matching:name='fuzzy' fuzzylevel:name='0.0' /&gt;&lt;ctrl name='Ribbon' role='pane' matching:name='fuzzy' fuzzylevel:name='0.0' /&gt;&lt;ctrl name='Home' role='property page' matching:name='fuzzy' fuzzylevel:name='0.0' /&gt;&lt;ctrl name='Move &amp;amp; delete' role='grouping' matching:name='fuzzy' fuzzylevel:name='0.0' /&gt;&lt;ctrl name='New mail' role='push button' matching:name='fuzzy' fuzzylevel:name='0.0' /&gt;&lt;ctrl name='New mail' role='text' automationid='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:automationid='fuzzy' fuzzylevel:automationid='0.0' check:text='New mail' /&gt;" Guid="4624cbc4-0ddc-4e32-9f43-c3ddacea2fed" SearchSteps="FuzzySelector" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="TODO Indicate — Step 7: Type Candidate Email into To Field" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="530,246" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="SameAsCard" ScopeIdentifier="bf8e2992-e9f3-4234-8261-c612048f2f2c" Text="[CurrentRow(&quot;Candidate Email&quot;).ToString().Trim()]" Version="V5">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable ContentHash="cdNe5z2EJkiLtbsG93bgtg" DesignTimeRectangle="879, 259, 930, 29" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;wnd aaname='Mail - Kai Xin - Outlook - Web content' cls='Chrome_WidgetWin_1' title='Mail - Kai Xin - Outlook' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:title='fuzzy' fuzzylevel:title='0.0' /&gt;&lt;ctrl name='Mail - Kai Xin - Outlook' role='document' matching:name='fuzzy' fuzzylevel:name='0.0' /&gt;&lt;ctrl name='Reading Pane' role='grouping' matching:name='fuzzy' fuzzylevel:name='0.0' /&gt;&lt;ctrl name='To' role='grouping' automationid='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:automationid='fuzzy' fuzzylevel:automationid='0.0' /&gt;" Guid="4100fe97-18aa-44ae-a9f8-88e1d614c16a" InformativeScreenshot="1f96f1b261c133321acbe24c94e205d8.jpg" Reference="KuJrP5gw1EG3gsRstAZMTA/Dco08ACaj0WRh2pLfdB9ug" ScopeSelectorArgument="&lt;wnd app='olk.exe' appid='Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows' title='Mail - Kai Xin - Outlook' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive" />
+                      </uix:NTypeInto.Target>
+                    </uix:NTypeInto>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="TODO Indicate — Step 7: Type Subject" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="530,246" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="SameAsCard" ScopeIdentifier="bf8e2992-e9f3-4234-8261-c612048f2f2c" Text="[CandidateEmailSubject]" Version="V5">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable ContentHash="_0lLXhaO7kqyG112cY0llQ" DesignTimeRectangle="804, 314, 1075, 39" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd aaname='Mail - Kai Xin - Outlook - Web content' cls='Chrome_WidgetWin_1' title='Mail - Kai Xin - Outlook' /&gt;&lt;ctrl name='Mail - Kai Xin - Outlook' role='document' /&gt;&lt;ctrl name='Reading Pane' role='grouping' /&gt;&lt;ctrl name='Subject' role='editable text' /&gt;" Guid="910b28fd-bbdb-4a23-9fb4-0dccd157246b" InformativeScreenshot="2cdb922882a6b76c1dae6eef9a370c18.jpg" Reference="KuJrP5gw1EG3gsRstAZMTA/f8k5sZgHmEWlku5ah8Ha_A" ScopeSelectorArgument="&lt;wnd app='olk.exe' appid='Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows' title='Mail - Kai Xin - Outlook' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                      </uix:NTypeInto.Target>
+                    </uix:NTypeInto>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Always" DisplayName="TODO Indicate — Step 7: Type Body" EmptyFieldMode="MultiLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="530,246" sap2010:WorkflowViewState.IdRef="NTypeInto_3" InteractionMode="SameAsCard" ScopeIdentifier="bf8e2992-e9f3-4234-8261-c612048f2f2c" Text="[CandidateEmailBody]" Version="V5">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable ContentHash="N0oHztDwBUCyPpPdJyEGaw" DesignTimeRectangle="804, 384, 1090, 566" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;wnd aaname='Mail - Kai Xin - Outlook - Web content' cls='Chrome_WidgetWin_1' title='Mail - Kai Xin - Outlook' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:title='fuzzy' fuzzylevel:title='0.0' /&gt;&lt;ctrl name='Mail - Kai Xin - Outlook' role='document' matching:name='fuzzy' fuzzylevel:name='0.0' /&gt;&lt;ctrl name='Reading Pane' role='grouping' matching:name='fuzzy' fuzzylevel:name='0.0' /&gt;&lt;ctrl name='Message body' role='editable text' automationid='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:automationid='fuzzy' fuzzylevel:automationid='0.0' /&gt;" Guid="ad168b44-72b4-40d5-a7be-7366a9e72dfe" InformativeScreenshot="a8573900d4c530d0154798cb26e016cc.jpg" Reference="KuJrP5gw1EG3gsRstAZMTA/ATeK9MZpxUiCKfMVX0wzCg" ScopeSelectorArgument="&lt;wnd app='olk.exe' appid='Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows' title='Mail - Kai Xin - Outlook' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive" />
+                      </uix:NTypeInto.Target>
+                    </uix:NTypeInto>
+                    <If Condition="[Not String.IsNullOrEmpty(JobDescriptionPdfPath)]" DisplayName="Step 7 - Attach Job Description PDF (if found)" sap:VirtualizedContainerService.HintSize="530,1302" sap2010:WorkflowViewState.IdRef="If_2">
+                      <If.Then>
+                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,1073" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="TODO Indicate — Step 7: Click Insert Tab" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NClick_2b" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="bf8e2992-e9f3-4234-8261-c612048f2f2c" Version="V5">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable ContentHash="IVsKzR7NuE6b1y9xD5FPPQ" DesignTimeRectangle="483, 70, 67, 35" ElementType="TabPage" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd aaname='Mail - Kai Xin - Outlook - Web content' cls='Chrome_WidgetWin_1' title='Mail - Kai Xin - Outlook' /&gt;&lt;ctrl name='Mail - Kai Xin - Outlook' role='document' /&gt;&lt;ctrl name='Ribbon' role='pane' /&gt;&lt;ctrl name='Ribbon tabs' role='page tab list' /&gt;&lt;ctrl name='Insert' role='page tab' /&gt;" Guid="3ce809b6-4981-4968-bab8-bc3edb3ee471" InformativeScreenshot="93073b686a57cc55e5f4d0a2670176f5.jpg" Reference="KuJrP5gw1EG3gsRstAZMTA/FrBM02pyUkaHTBdnlNTeRA" ScopeSelectorArgument="&lt;wnd app='olk.exe' appid='Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows' title='Mail - Kai Xin - Outlook' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="TODO Indicate — Step 7: Click Attach File Dropdown" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="bf8e2992-e9f3-4234-8261-c612048f2f2c" Version="V5">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable ContentHash="qaZ0vToc_U2We6nks4qgxw" DesignTimeRectangle="84, 118, 140, 40" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd aaname='Mail - Kai Xin - Outlook - Web content' cls='Chrome_WidgetWin_1' title='Mail - Kai Xin - Outlook' /&gt;&lt;ctrl name='Mail - Kai Xin - Outlook' role='document' /&gt;&lt;ctrl name='Ribbon' role='pane' /&gt;&lt;ctrl name='Insert' role='property page' /&gt;&lt;ctrl name='Include' role='grouping' /&gt;&lt;ctrl name='Attach file' role='menu button' /&gt;" Guid="5ed72ac1-e6b7-42ae-99ef-694cc16985d3" InformativeScreenshot="38638f58d4dc3c65039c047fc8235953.jpg" Reference="KuJrP5gw1EG3gsRstAZMTA/xKOZC7zrs06iBVm4OBpLmA" ScopeSelectorArgument="&lt;wnd app='olk.exe' appid='Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows' title='Mail - Kai Xin - Outlook' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="TODO Indicate — Step 7: Click Browse This Computer" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NClick_4" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="bf8e2992-e9f3-4234-8261-c612048f2f2c" Version="V5">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable ContentHash="is8R5sTT3EmwwsiEREaMgw" DesignTimeRectangle="97, 164, 206, 39" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd aaname='Mail - Kai Xin - Outlook - Web content' cls='Chrome_WidgetWin_1' title='Mail - Kai Xin - Outlook' /&gt;&lt;ctrl name='Mail - Kai Xin - Outlook' role='document' /&gt;&lt;ctrl name='Attach file' role='popup menu' /&gt;&lt;ctrl name='Browse this computer' role='menu item' /&gt;&lt;ctrl role='grouping' /&gt;" Guid="26a50c52-3ccb-4246-b8cc-ec6325375d96" InformativeScreenshot="0dd0761157ecce2db91692b96c08c67d.jpg" Reference="KuJrP5gw1EG3gsRstAZMTA/SCVrp4oa4kC6_iFLTi-8pA" ScopeSelectorArgument="&lt;wnd app='olk.exe' appid='Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows' title='Mail - Kai Xin - Outlook' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="TODO Indicate — Step 7: Type PDF Path in Attach Dialog Filename Field" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,246" sap2010:WorkflowViewState.IdRef="NTypeInto_4" InteractionMode="SameAsCard" ScopeIdentifier="bf8e2992-e9f3-4234-8261-c612048f2f2c" Text="[Path.GetFullPath(JobDescriptionPdfPath)]" Version="V5">
+                            <uix:NTypeInto.Target>
+                              <uix:TargetAnchorable ContentHash="dB65phwbAkKlrGvRcUXerg" DesignTimeRectangle="234, 505, 422, 20" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd ctrlid='1148' /&gt;&lt;wnd ctrlid='1148' /&gt;&lt;wnd ctrlid='1148' /&gt;" Guid="1e11f382-f119-4c91-88ae-e8e03467d460" InformativeScreenshot="ecd4e7b273ae74d90a1c0c47f44670f5.jpg" Reference="KuJrP5gw1EG3gsRstAZMTA/6C5w-O8iDUqopgI5xh8Dsw" ScopeSelectorArgument="&lt;wnd app='msedgewebview2.exe' appid='Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows' title='Open' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NTypeInto.Target>
+                          </uix:NTypeInto>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="TODO Indicate — Step 7: Click Open in Attach Dialog" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,185" sap2010:WorkflowViewState.IdRef="NClick_5" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="bf8e2992-e9f3-4234-8261-c612048f2f2c" Version="V5">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable ContentHash="5fh3m5KPR0SiuPuCXhvIEA" DesignTimeRectangle="695, 537, 110, 33" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd ctrlid='1' title='&amp;amp;Open' /&gt;" Guid="508ec249-b090-4945-8570-161b910bc21a" InformativeScreenshot="af628b9559f5b13942016d816c014634.jpg" Reference="KuJrP5gw1EG3gsRstAZMTA/I8B-FBiZDUKiP80gC-jZTw" ScopeSelectorArgument="&lt;wnd app='msedgewebview2.exe' appid='Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows' title='Open' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <Delay DisplayName="Delay - Wait for PDF Attachment to Load" sap2010:WorkflowViewState.IdRef="Delay_1">
+                            <Delay.Duration>
+                              <InArgument x:TypeArguments="s:TimeSpan">
+                                <VisualBasicValue x:TypeArguments="s:TimeSpan" ExpressionText="TimeSpan.FromSeconds(3)" />
+                              </InArgument>
+                            </Delay.Duration>
+                          </Delay>
+                        </Sequence>
+                      </If.Then>
+                      <If.Else>
+                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </Sequence>
+                      </If.Else>
+                    </If>
+                    <ui:LogMessage DisplayName="Log Message - Step 7 Complete" sap:VirtualizedContainerService.HintSize="530,175" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[$&quot;Step 7 complete for '{CurrentRow(&quot;Candidate Name&quot;)}': personalized email generated (To: {CurrentRow(&quot;Candidate Email&quot;)}, PDF attached: {Not String.IsNullOrEmpty(JobDescriptionPdfPath)}).&quot;]" />
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="TODO Indicate — Step 8: Click Send" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="530,194" sap2010:WorkflowViewState.IdRef="NClick_7" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="bf8e2992-e9f3-4234-8261-c612048f2f2c" Version="V5">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable ContentHash="DxRzmyLoVkit7sybjQ3-Lw" DesignTimeRectangle="804, 188, 105, 40" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd aaname='Mail - Kai Xin - Outlook - Web content' cls='Chrome_WidgetWin_1' title='Mail - Kai Xin - Outlook' /&gt;&lt;ctrl name='Mail - Kai Xin - Outlook' role='document' /&gt;&lt;ctrl name='Reading Pane' role='grouping' /&gt;&lt;ctrl name='Send' role='push button' /&gt;" Guid="73cf7299-eb34-48d8-b3ce-ddf83aa9e7a6" InformativeScreenshot="4a9a942bce9bc6da809c7bfc70257d8b.jpg" Reference="KuJrP5gw1EG3gsRstAZMTA/HjKkN75NHUyeOV_DkucTKg" ScopeSelectorArgument="&lt;wnd app='olk.exe' appid='Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows' title='Mail - Kai Xin - Outlook' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="530,842" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+                      <ui:CommentOut.Body>
+                        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="494,731" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NCheckState DisplayName="TODO Indicate — Step 8: Check for Attachment Reminder Dialog" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="460,671" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="bf8e2992-e9f3-4234-8261-c612048f2f2c" Timeout="5" Version="V5">
+                            <uix:NCheckState.IfExists>
+                              <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="458,245" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="TODO Indicate — Step 8: Click Send in Attachment Reminder Dialog" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,185" sap2010:WorkflowViewState.IdRef="NClick_8" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="bf8e2992-e9f3-4234-8261-c612048f2f2c" Version="V5" />
+                              </Sequence>
+                            </uix:NCheckState.IfExists>
+                            <uix:NCheckState.IfNotExists>
+                              <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="451,90" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </Sequence>
+                            </uix:NCheckState.IfNotExists>
+                          </uix:NCheckState>
+                        </Sequence>
+                      </ui:CommentOut.Body>
+                    </ui:CommentOut>
+                    <ui:LogMessage DisplayName="Log Message - Step 8 Complete" sap:VirtualizedContainerService.HintSize="530,175" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[$&quot;Step 8 complete for '{CurrentRow(&quot;Candidate Name&quot;)}': email sent to {CurrentRow(&quot;Candidate Email&quot;)}.&quot;]" />
+                    <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Candidate Outreach" DisplayName="Message Box - Candidate Complete" sap:VirtualizedContainerService.HintSize="530,114" sap2010:WorkflowViewState.IdRef="MessageBox_4" Text="[$&quot;Candidate outreach complete for '{CurrentRow(&quot;Candidate Name&quot;)}' ({CurrentRow(&quot;Candidate Email&quot;)}).{vbCrLf}PDF attached: {Not String.IsNullOrEmpty(JobDescriptionPdfPath)}&quot;]" />
+                  </Sequence>
                 </ActivityAction>
               </ui:ForEachRow.Body>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
             </ui:ForEachRow>
           </Sequence>
         </ActivityAction>
@@ -127,12 +373,21 @@
         </ActivityFunc>
       </uix:NApplicationCard.OCREngine>
       <uix:NApplicationCard.TargetApp>
-        <uix:TargetApp Area="-9, -9, 1938, 1038" ContentHash="7gGkQcZAbkWUW4DnrzqouQ" FilePath="Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows" IconBase64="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" InformativeScreenshot="7c111ee5aaa014a6b0f9efa1ac1650e0.jpg" Reference="KuJrP5gw1EG3gsRstAZMTA/Q4FNs2ytF06LRpFTgP1Liw" Selector="&lt;wnd app='olk.exe' appid='Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows' title='Mail - Kai Xin - Outlook' /&gt;" Version="V3">
+        <uix:TargetApp Area="-9, -9, 1938, 1038" ContentHash="TCuGoWcQVkaS_HU5Nc1X7g" FilePath="Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows" IconBase64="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" InformativeScreenshot="7c111ee5aaa014a6b0f9efa1ac1650e0.jpg" Reference="KuJrP5gw1EG3gsRstAZMTA/Q4FNs2ytF06LRpFTgP1Liw" Selector="&lt;wnd app='olk.exe' appid='Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows' title='Mail - Kai Xin - Outlook' /&gt;" Version="V3">
           <uix:TargetApp.Arguments>
             <InArgument x:TypeArguments="x:String" />
           </uix:TargetApp.Arguments>
+          <uix:TargetApp.WorkingDirectory>
+            <InArgument x:TypeArguments="x:String" />
+          </uix:TargetApp.WorkingDirectory>
         </uix:TargetApp>
       </uix:NApplicationCard.TargetApp>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
     </uix:NApplicationCard>
   </Sequence>
 </Activity>

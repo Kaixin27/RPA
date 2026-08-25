@@ -1,0 +1,13 @@
+﻿{
+  "Name": "TODO Indicate — Step 7 Click Browse This Computer",
+  "Type": "Element",
+  "Id": "SCVrp4oa4kC6_iFLTi-8pA",
+  "Reference": "KuJrP5gw1EG3gsRstAZMTA/SCVrp4oa4kC6_iFLTi-8pA",
+  "ParentRef": "KuJrP5gw1EG3gsRstAZMTA/Q4FNs2ytF06LRpFTgP1Liw",
+  "Created": "2026-08-25T17:40:08.9346147Z",
+  "Updated": "2026-08-25T17:40:08.9346147Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

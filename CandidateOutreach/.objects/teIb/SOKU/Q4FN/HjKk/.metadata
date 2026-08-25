@@ -1,0 +1,14 @@
+﻿{
+  "Name": "TODO Indicate — Step 8 Click Send",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "HjKkN75NHUyeOV_DkucTKg",
+  "Reference": "KuJrP5gw1EG3gsRstAZMTA/HjKkN75NHUyeOV_DkucTKg",
+  "ParentRef": "KuJrP5gw1EG3gsRstAZMTA/Q4FNs2ytF06LRpFTgP1Liw",
+  "Created": "2026-08-25T18:03:44.6727875Z",
+  "Updated": "2026-08-25T18:03:44.6727875Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
