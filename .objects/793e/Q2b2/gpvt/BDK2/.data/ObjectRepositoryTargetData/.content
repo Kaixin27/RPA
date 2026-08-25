@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-16"?>
-<ObjectRepositoryTargetData ContentHash="ymvDQosS1Uy26q9GBVlSfA" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<ObjectRepositoryTargetData ContentHash="UtLbNuQB5keGKAnzKutULg" Reference="YbRd4in4IUKFKvmWDSM3UQ/BDK2fpMAO0CqOn-1t3fglw" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <ObjectRepositoryTargetData.Data>
-    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="linkedin.com/search/results/people" DesignTimeRectangle="733, 167, 16, 16" ElementType="Icon" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='caret-small' idx='2' parentid='SearchResults_SearchResultsFilterBar' tag='svg' /&gt;" Guid="28503fb4-293c-4919-a89c-33570c141a97" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Search | LinkedIn' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
-      <imageRef attrName="InformativeScreenshot" originalValue="85e094a9e91a9446724b93497fac3a02.jpg" xmlns="">0HOql3PMeuU2KZBYrX-SlGA</imageRef>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="linkedin.com/search/results/people" DesignTimeRectangle="778, 310, 130, 40" ElementType="Text" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl aaname='Locations' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' tag='LABEL' innertext='Locations' check:innerText='Locations' /&gt;" Guid="058456f3-80e7-42f5-934a-e967b92c41b5" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Search | LinkedIn' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="f3da0445a9595c9994866212e4b3ce34.jpg" xmlns="">09OBWocNTW0eKaWORi60a4g</imageRef>
     </TargetAnchorable>
     <x:String x:Key="ActivityType">Click</x:String>
   </ObjectRepositoryTargetData.Data>
