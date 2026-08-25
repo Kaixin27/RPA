@@ -1,0 +1,13 @@
+﻿{
+  "Name": "TODO Indicate — Use ApplicationBrowser (Outlo",
+  "Type": "Screen",
+  "Id": "Q4FNs2ytF06LRpFTgP1Liw",
+  "Reference": "KuJrP5gw1EG3gsRstAZMTA/Q4FNs2ytF06LRpFTgP1Liw",
+  "ParentRef": "KuJrP5gw1EG3gsRstAZMTA/SOKUu9dFMUS8999kOs7SEA",
+  "Created": "2026-08-25T16:16:15.4508588Z",
+  "Updated": "2026-08-25T16:16:15.4508588Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

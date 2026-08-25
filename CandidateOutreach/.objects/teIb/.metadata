@@ -1,0 +1,12 @@
+﻿{
+  "Name": "TODO Indicate — Use ApplicationBrowser (Outlook)",
+  "Type": "App",
+  "Id": "teIbLED2kEOxJ0CWdz6tOw",
+  "Reference": "KuJrP5gw1EG3gsRstAZMTA/teIbLED2kEOxJ0CWdz6tOw",
+  "Created": "2026-08-25T16:16:14.9690563Z",
+  "Updated": "2026-08-25T16:16:14.9690563Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

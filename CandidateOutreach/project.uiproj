@@ -1,0 +1,6 @@
+{
+  "Name": "CandidateOutreach",
+  "ProjectType": "Process",
+  "Description": "Candidate Outreach Automation",
+  "MainFile": "Main.xaml"
+}
