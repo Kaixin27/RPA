@@ -629,42 +629,169 @@
                         </sap:WorkflowViewStateService.ViewState>
                       </Delay>
                       <Sequence DisplayName="Load Full Candidate Profile" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                        <Sequence.Variables>
+                          <Variable x:TypeArguments="x:Int32" Name="PreviousScrollY" />
+                          <Variable x:TypeArguments="x:Int32" Name="PreviousPageHeight" />
+                          <Variable x:TypeArguments="x:Int32" Name="CurrentScrollY" />
+                          <Variable x:TypeArguments="x:Int32" Name="CurrentPageHeight" />
+                          <Variable x:TypeArguments="x:Int32" Name="ScrollStableCount" />
+                          <Variable x:TypeArguments="x:String" Name="ScrollMeasureText" />
+                        </Sequence.Variables>
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             <x:Boolean x:Key="IsPinned">False</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <ui:RepeatNumberOfTimesX DisplayName="Scroll Through Candidate Profile" sap:VirtualizedContainerService.HintSize="484,549" sap2010:WorkflowViewState.IdRef="RepeatNumberOfTimesX_1" NumberOfTimes="5" StartAt="1">
-                          <ui:RepeatNumberOfTimesX.Body>
-                            <ActivityAction x:TypeArguments="x:Int32">
-                              <ActivityAction.Argument>
-                                <DelegateInArgument x:TypeArguments="x:Int32" Name="CurrentItem" />
-                              </ActivityAction.Argument>
-                              <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,350" sap2010:WorkflowViewState.IdRef="Sequence_17">
-                                <sap:WorkflowViewStateService.ViewState>
-                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                  </scg:Dictionary>
-                                </sap:WorkflowViewStateService.ViewState>
-                                <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DisplayName="Page Down Candidate Profile" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,290" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_3" InteractionMode="HardwareEvents" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Shortcuts="[d(hk)][k(PgDn)][u(hk)][d(hk)][k(PgDn)][u(hk)][d(hk)][k(PgDn)][u(hk)][d(hk)][k(PgDn)][u(hk)][d(hk)][k(PgDn)][u(hk)][d(hk)][k(PgDn)][u(hk)][d(hk)][k(PgDn)][u(hk)][d(hk)][k(PgDn)][u(hk)][d(hk)][k(PgDn)][u(hk)][d(hk)][k(PgDn)][u(hk)]" Version="V5">
-                                  <sap:WorkflowViewStateService.ViewState>
-                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                    </scg:Dictionary>
-                                  </sap:WorkflowViewStateService.ViewState>
-                                </uix:NKeyboardShortcuts>
-                              </Sequence>
-                            </ActivityAction>
-                          </ui:RepeatNumberOfTimesX.Body>
-                          <sap:WorkflowViewStateService.ViewState>
-                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                            </scg:Dictionary>
-                          </sap:WorkflowViewStateService.ViewState>
-                        </ui:RepeatNumberOfTimesX>
-                        <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DisplayName="Return to Top of Candidate Profile" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="484,248" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_4" InteractionMode="HardwareEvents" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Shortcuts="[d(hk)][d(ctrl)][k(Home)][u(ctrl)][u(hk)]" Version="V5" />
+                        <uix:NInjectJsScript DisplayName="Measure Initial Scroll Position" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="NInjectJsScript_1" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" ScriptCode="function (element, input) { var h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight); var y = window.pageYOffset || document.documentElement.scrollTop; return y + '|' + h; }" Version="V5">
+                          <uix:NInjectJsScript.ScriptOutput>
+                            <OutArgument x:TypeArguments="x:String">
+                              <VisualBasicReference x:TypeArguments="x:String" ExpressionText="ScrollMeasureText" />
+                            </OutArgument>
+                          </uix:NInjectJsScript.ScriptOutput>
+                        </uix:NInjectJsScript>
+                        <Assign x:TypeArguments="x:Int32" DisplayName="Set Initial Previous Scroll Y" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Assign_20">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Int32">
+                              <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="PreviousScrollY" />
+                            </OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Int32">
+                              <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="CInt(ScrollMeasureText.Split(&quot;|&quot;c)(0))" />
+                            </InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign x:TypeArguments="x:Int32" DisplayName="Set Initial Previous Page Height" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Assign_21">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Int32">
+                              <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="PreviousPageHeight" />
+                            </OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Int32">
+                              <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="CInt(ScrollMeasureText.Split(&quot;|&quot;c)(1))" />
+                            </InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <ui:InterruptibleWhile DisplayName="Scroll Through Candidate Profile Until Bottom" sap:VirtualizedContainerService.HintSize="484,549" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1" MaxIterations="80">
+                          <ui:InterruptibleWhile.Condition>
+                            <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="ScrollStableCount &lt; 4" />
+                          </ui:InterruptibleWhile.Condition>
+                          <ui:InterruptibleWhile.Body>
+                            <Sequence DisplayName="Scroll Iteration" sap:VirtualizedContainerService.HintSize="450,350" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <uix:NMouseScroll Direction="Down" DisplayName="Scroll Candidate Profile Down" HealingAgentBehavior="SameAsCard" InteractionMode="DebuggerApi" MovementUnits="20" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" sap:VirtualizedContainerService.HintSize="416,290" sap2010:WorkflowViewState.IdRef="NMouseScroll_1" Version="V5" />
+                              <Delay DisplayName="Wait for Lazy Loading" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Delay_20">
+                                <Delay.Duration>
+                                  <InArgument x:TypeArguments="s:TimeSpan">
+                                    <VisualBasicValue x:TypeArguments="s:TimeSpan" ExpressionText="TimeSpan.FromSeconds(2)" />
+                                  </InArgument>
+                                </Delay.Duration>
+                              </Delay>
+                              <uix:NInjectJsScript DisplayName="Measure Scroll Position" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="NInjectJsScript_2" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" ScriptCode="function (element, input) { var h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight); var y = window.pageYOffset || document.documentElement.scrollTop; return y + '|' + h; }" Version="V5">
+                                <uix:NInjectJsScript.ScriptOutput>
+                                  <OutArgument x:TypeArguments="x:String">
+                                    <VisualBasicReference x:TypeArguments="x:String" ExpressionText="ScrollMeasureText" />
+                                  </OutArgument>
+                                </uix:NInjectJsScript.ScriptOutput>
+                              </uix:NInjectJsScript>
+                              <Assign x:TypeArguments="x:Int32" DisplayName="Read Current Scroll Y" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Assign_22">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Int32">
+                                    <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="CurrentScrollY" />
+                                  </OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Int32">
+                                    <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="CInt(ScrollMeasureText.Split(&quot;|&quot;c)(0))" />
+                                  </InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <Assign x:TypeArguments="x:Int32" DisplayName="Read Current Page Height" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Assign_23">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Int32">
+                                    <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="CurrentPageHeight" />
+                                  </OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Int32">
+                                    <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="CInt(ScrollMeasureText.Split(&quot;|&quot;c)(1))" />
+                                  </InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <If DisplayName="Did Page Move or Grow?" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="If_10">
+                                <If.Condition>
+                                  <InArgument x:TypeArguments="x:Boolean">
+                                    <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="(CurrentScrollY &gt; PreviousScrollY) OrElse (CurrentPageHeight &gt; PreviousPageHeight)" />
+                                  </InArgument>
+                                </If.Condition>
+                                <If.Then>
+                                  <Sequence DisplayName="Then">
+                                    <Assign x:TypeArguments="x:Int32" DisplayName="Reset Stable Count" sap2010:WorkflowViewState.IdRef="Assign_24">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:Int32">
+                                          <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="ScrollStableCount" />
+                                        </OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:Int32">
+                                          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="0" />
+                                        </InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                  </Sequence>
+                                </If.Then>
+                                <If.Else>
+                                  <Sequence DisplayName="Else">
+                                    <Assign x:TypeArguments="x:Int32" DisplayName="Increment Stable Count" sap2010:WorkflowViewState.IdRef="Assign_25">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:Int32">
+                                          <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="ScrollStableCount" />
+                                        </OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:Int32">
+                                          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="ScrollStableCount + 1" />
+                                        </InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                  </Sequence>
+                                </If.Else>
+                              </If>
+                              <Assign x:TypeArguments="x:Int32" DisplayName="Update Previous Scroll Y" sap2010:WorkflowViewState.IdRef="Assign_26">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Int32">
+                                    <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="PreviousScrollY" />
+                                  </OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Int32">
+                                    <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="CurrentScrollY" />
+                                  </InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <Assign x:TypeArguments="x:Int32" DisplayName="Update Previous Page Height" sap2010:WorkflowViewState.IdRef="Assign_27">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Int32">
+                                    <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="PreviousPageHeight" />
+                                  </OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Int32">
+                                    <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="CurrentPageHeight" />
+                                  </InArgument>
+                                </Assign.Value>
+                              </Assign>
+                            </Sequence>
+                          </ui:InterruptibleWhile.Body>
+                        </ui:InterruptibleWhile>
+                        <uix:NInjectJsScript DisplayName="Return to Top of Candidate Profile" sap:VirtualizedContainerService.HintSize="484,248" sap2010:WorkflowViewState.IdRef="NInjectJsScript_3" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" ScriptCode="function (element, input) { window.scrollTo(0, 0); return ''; }" Version="V5" />
                       </Sequence>
                       <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="CommentOut_3">
                         <ui:CommentOut.Body>
@@ -706,27 +833,39 @@
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
                         </uix:NGetText>
-                        <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Show All Skills" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NClick_7" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Version="V5">
-                          <uix:NClick.Target>
-                            <uix:TargetAnchorable BrowserURL="linkedin.com/in/vysakhc" CVScreenId="61159918-c426-49be-9e23-ee108039e7b1" DesignTimeRectangle="255, 857, 990, 40" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;main&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;a&amp;gt;span' tag='SPAN' innertext='Show all' visibleinnertext='Show all' parentid='com.linkedin.sdui.profile.card.ref*Skills' /&gt;" Guid="44011b67-707b-49ba-90c3-9b0870b4c911" InformativeScreenshot="ab3bc99724865ed8a7802b7967d010a7.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Vysakh Chenthamarakshan | LinkedIn' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
-                          </uix:NClick.Target>
-                          <sap:WorkflowViewStateService.ViewState>
-                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                              <x:Boolean x:Key="IsPinned">True</x:Boolean>
-                            </scg:Dictionary>
-                          </sap:WorkflowViewStateService.ViewState>
-                        </uix:NClick>
-                        <Delay DisplayName="Wait for All Skills" Duration="00:00:02" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Delay_7" />
-                        <uix:NExtractDataGeneric x:TypeArguments="sd2:DataTable" ContinueOnError="True" DisplayName="Extract Candidate Skill Names" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Skill'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;column exact='1' name='Column0' attr='fulltext'&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='p' idx='1' /&gt;&lt;webctrl tag='span' idx='1' /&gt;&lt;/column&gt;&lt;/extract&gt;" ExtractedData="[CandidateSkillsDT]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,143" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_2" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Version="V5">
-                          <uix:NExtractDataGeneric.Target>
-                            <uix:TargetAnchorable BrowserURL="https://www.linkedin.com/in/vysakhc/details/skills/" DesignTimeRectangle="255, 232, 990, 1459" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;main&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div' tag='DIV' /&gt;" Guid="8ac34736-37b8-4020-a46b-d528ee308c0e" InformativeScreenshot="546a136993ab07543ecb357ae9961a23.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Vysakh Chenthamarakshan | LinkedIn' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
-                          </uix:NExtractDataGeneric.Target>
-                          <sap:WorkflowViewStateService.ViewState>
-                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                              <x:Boolean x:Key="IsPinned">True</x:Boolean>
-                            </scg:Dictionary>
-                          </sap:WorkflowViewStateService.ViewState>
-                        </uix:NExtractDataGeneric>
+                        <uix:NCheckState DisplayName="Check Show All Skills Link Exists" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Timeout="20" Version="V5">
+                          <uix:NCheckState.Target>
+                            <uix:TargetAnchorable BrowserURL="linkedin.com/in/vysakhc" CVScreenId="61159918-c426-49be-9e23-ee108039e7b1" DesignTimeRectangle="255, 857, 990, 40" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;main&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;a&amp;gt;span' tag='SPAN' innertext='Show all' visibleinnertext='Show all' parentid='com.linkedin.sdui.profile.card.ref*Skills' /&gt;" Guid="5f1e2a3b-6c7d-48e9-9a0b-1c2d3e4f5a6b" InformativeScreenshot="ab3bc99724865ed8a7802b7967d010a7.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Vysakh Chenthamarakshan | LinkedIn' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                          </uix:NCheckState.Target>
+                          <uix:NCheckState.IfExists>
+                            <Sequence DisplayName="Show All Skills Link Present">
+                              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Show All Skills" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NClick_7" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Version="V5">
+                                <uix:NClick.Target>
+                                  <uix:TargetAnchorable BrowserURL="linkedin.com/in/vysakhc" CVScreenId="61159918-c426-49be-9e23-ee108039e7b1" DesignTimeRectangle="255, 857, 990, 40" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;main&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;a&amp;gt;span' tag='SPAN' innertext='Show all' visibleinnertext='Show all' parentid='com.linkedin.sdui.profile.card.ref*Skills' /&gt;" Guid="44011b67-707b-49ba-90c3-9b0870b4c911" InformativeScreenshot="ab3bc99724865ed8a7802b7967d010a7.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Vysakh Chenthamarakshan | LinkedIn' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                                </uix:NClick.Target>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </uix:NClick>
+                              <Delay DisplayName="Wait for All Skills" Duration="00:00:02" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Delay_7" />
+                              <uix:NExtractDataGeneric x:TypeArguments="sd2:DataTable" ContinueOnError="True" DisplayName="Extract Candidate Skill Names" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Skill'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;column exact='1' name='Column0' attr='fulltext'&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='p' idx='1' /&gt;&lt;webctrl tag='span' idx='1' /&gt;&lt;/column&gt;&lt;/extract&gt;" ExtractedData="[CandidateSkillsDT]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,143" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_2" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="61a16c49-f50f-4aa7-b12b-ee78bc422e3d" Version="V5">
+                                <uix:NExtractDataGeneric.Target>
+                                  <uix:TargetAnchorable BrowserURL="https://www.linkedin.com/in/vysakhc/details/skills/" DesignTimeRectangle="255, 232, 990, 1459" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;main&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div' tag='DIV' /&gt;" Guid="8ac34736-37b8-4020-a46b-d528ee308c0e" InformativeScreenshot="546a136993ab07543ecb357ae9961a23.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Vysakh Chenthamarakshan | LinkedIn' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                                </uix:NExtractDataGeneric.Target>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </uix:NExtractDataGeneric>
+                            </Sequence>
+                          </uix:NCheckState.IfExists>
+                          <uix:NCheckState.IfNotExists>
+                            <Sequence DisplayName="Skills Already Fully Visible (No Show All Link)" />
+                          </uix:NCheckState.IfNotExists>
+                        </uix:NCheckState>
                         <Assign DisplayName="Combine Candidate Skill Names" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_17">
                           <Assign.To>
                             <OutArgument x:TypeArguments="x:String">[CandidateSkillsText]</OutArgument>
