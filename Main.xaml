@@ -178,6 +178,9 @@
       <Variable x:TypeArguments="x:String" Name="HiringRequestId" />
       <Variable x:TypeArguments="x:String" Name="JobRequirementsText" />
       <Variable x:TypeArguments="sd2:DataTable" Name="CandidateSkillsDT" />
+      <Variable x:TypeArguments="x:String" Name="CandidateExperienceSummary" />
+      <Variable x:TypeArguments="x:String" Name="CandidateEducationSummary" />
+      <Variable x:TypeArguments="sd2:DataTable" Name="ShortlistedCandidatesDT" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -554,6 +557,7 @@
                   <x:Boolean x:Key="IsPinned">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
+              <ui:BuildDataTable DisplayName="Build Shortlisted Candidates Table" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" DataTable="[ShortlistedCandidatesDT]" TableInfo="&lt;NewDataSet&gt;&#xD;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xD;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;ShortlistedCandidates&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xD;&#xA;      &lt;xs:complexType&gt;&#xD;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xD;&#xA;          &lt;xs:element name=&quot;ShortlistedCandidates&quot;&gt;&#xD;&#xA;            &lt;xs:complexType&gt;&#xD;&#xA;              &lt;xs:sequence&gt;&#xD;&#xA;                &lt;xs:element name=&quot;CandidateName&quot; minOccurs=&quot;0&quot; type=&quot;xs:string&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;ProfileUrl&quot; minOccurs=&quot;0&quot; type=&quot;xs:string&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;CandidateEmail&quot; minOccurs=&quot;0&quot; type=&quot;xs:string&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;Headline&quot; minOccurs=&quot;0&quot; type=&quot;xs:string&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;MatchedSkills&quot; minOccurs=&quot;0&quot; type=&quot;xs:string&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;ExperienceSummary&quot; minOccurs=&quot;0&quot; type=&quot;xs:string&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;EducationSummary&quot; minOccurs=&quot;0&quot; type=&quot;xs:string&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;Location&quot; minOccurs=&quot;0&quot; type=&quot;xs:string&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;DateSourced&quot; minOccurs=&quot;0&quot; type=&quot;xs:string&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;HiringRequestId&quot; minOccurs=&quot;0&quot; type=&quot;xs:string&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;Position&quot; minOccurs=&quot;0&quot; type=&quot;xs:string&quot; /&gt;&#xD;&#xA;              &lt;/xs:sequence&gt;&#xD;&#xA;            &lt;/xs:complexType&gt;&#xD;&#xA;          &lt;/xs:element&gt;&#xD;&#xA;        &lt;/xs:choice&gt;&#xD;&#xA;      &lt;/xs:complexType&gt;&#xD;&#xA;    &lt;/xs:element&gt;&#xD;&#xA;  &lt;/xs:schema&gt;&#xD;&#xA;&lt;/NewDataSet&gt;" />
               <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[CandidateProfilesDT]" DisplayName="Loop Through Candidate Profiles" sap:VirtualizedContainerService.HintSize="486,1794" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
                 <ui:ForEachRow.Body>
                   <ActivityAction x:TypeArguments="sd2:DataRow">
@@ -1069,6 +1073,161 @@
                           </sap:WorkflowViewStateService.ViewState>
                         </ui:MessageBox>
                       </Sequence>
+                      <Sequence DisplayName="8 - Compare Candidate Against Job Requirements" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Sequence_25">
+                        <Sequence.Variables>
+                          <Variable x:TypeArguments="x:String" Name="EducationDegreeKeyword" />
+                        </Sequence.Variables>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Assign DisplayName="Normalize Candidate Experience Summary" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_36">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[CandidateExperienceSummary]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String" xml:space="preserve">[String.Join(
+    "; ",
+    Regex.Split(
+        Regex.Replace(
+            Regex.Replace(
+                Regex.Replace(CandidateExperienceText, "(\d)(\p{Lu})", "$1 $2"),
+                "(\p{Ll})(\p{Lu})",
+                "$1 $2"
+            ),
+            "\.(\p{Lu})",
+            ". $1"
+        ),
+        "[\r\n]+"
+    ).
+        Select(Function(line) Regex.Replace(line.Trim(), "\s{2,}", " ")).
+        Where(Function(line) Not String.IsNullOrWhiteSpace(line)).
+        Distinct().
+        ToArray()
+)]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign DisplayName="Normalize Candidate Education Summary" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_37">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[CandidateEducationSummary]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String" xml:space="preserve">[String.Join(
+    "; ",
+    Regex.Split(
+        Regex.Replace(
+            Regex.Replace(
+                Regex.Replace(CandidateEducationText, "(\d)(\p{Lu})", "$1 $2"),
+                "(\p{Ll})(\p{Lu})",
+                "$1 $2"
+            ),
+            "\.(\p{Lu})",
+            ". $1"
+        ),
+        "[\r\n]+"
+    ).
+        Select(Function(line) Regex.Replace(line.Trim(), "\s{2,}", " ")).
+        Where(Function(line) Not String.IsNullOrWhiteSpace(line)).
+        Distinct().
+        ToArray()
+)]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign DisplayName="Extract Required Education Degree Keyword" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_38">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[EducationDegreeKeyword]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String" xml:space="preserve">[Regex.Match(
+    EducationRequirement,
+    "(Bachelor|Master|Diploma|PhD|Doctorate)",
+    RegexOptions.IgnoreCase
+).Value]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign DisplayName="Check Education Match" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_39">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Boolean">[EducationMatch]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Boolean" xml:space="preserve">[Not String.IsNullOrWhiteSpace(EducationDegreeKeyword) AndAlso
+    CandidateEducationText.ToLower().Contains(EducationDegreeKeyword.ToLower())]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign DisplayName="Determine Matched Required Skills" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_40">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[MatchedSkillsText]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String" xml:space="preserve">[String.Join(
+    ", ",
+    RequiredSkillsList.Where(Function(skill) CandidateFullProfileText.ToLower().Contains(skill.ToLower()))
+)]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign DisplayName="Count Matched Required Skills" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_41">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Int32">[MatchedSkillsCount]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Int32" xml:space="preserve">[RequiredSkillsList.Where(Function(skill) CandidateFullProfileText.ToLower().Contains(skill.ToLower())).Count()]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign DisplayName="Determine If Candidate Meets Requirements" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_42">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Boolean">[MeetsRequirements]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Boolean" xml:space="preserve">[EducationMatch AndAlso Not (MatchedSkillsCount = 0)]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <ui:LogMessage DisplayName="Candidate Comparison Result" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Info" Message="[&quot;Candidate &quot; &amp; CandidateName &amp; &quot; comparison: Education Match=&quot; &amp; EducationMatch.ToString &amp; &quot;, Matched Skills=&quot; &amp; MatchedSkillsCount.ToString &amp; &quot;/&quot; &amp; RequiredSkillsList.Length.ToString &amp; &quot; (&quot; &amp; MatchedSkillsText &amp; &quot;), Meets Requirements=&quot; &amp; MeetsRequirements.ToString]" />
+                        <If DisplayName="Candidate Meets Requirements?" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="If_12">
+                          <If.Condition>
+                            <InArgument x:TypeArguments="x:Boolean">[MeetsRequirements]</InArgument>
+                          </If.Condition>
+                          <If.Then>
+                            <Sequence DisplayName="Shortlist Candidate">
+                              <ui:AddDataRow DisplayName="Add Candidate to Shortlist Table" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="AddDataRow_1">
+                                <ui:AddDataRow.DataTable>
+                                  <InOutArgument x:TypeArguments="sd2:DataTable">[ShortlistedCandidatesDT]</InOutArgument>
+                                </ui:AddDataRow.DataTable>
+                                <ui:AddDataRow.ArrayRow>
+                                  <InArgument x:TypeArguments="s:Object[]" xml:space="preserve">[New Object() {
+    CandidateName,
+    CandidateProfileUrl,
+    "",
+    CandidateHeadline,
+    MatchedSkillsText,
+    CandidateExperienceSummary,
+    CandidateEducationSummary,
+    LocationSearchValue,
+    Now.ToString("dd/MM/yyyy"),
+    HiringRequestId,
+    JobTitle
+}]</InArgument>
+                                </ui:AddDataRow.ArrayRow>
+                              </ui:AddDataRow>
+                              <Assign DisplayName="Increment Shortlisted Count" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_43">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Int32">[ShortlistedCount]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Int32">[ShortlistedCount + 1]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <ui:LogMessage DisplayName="Candidate Shortlisted" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="LogMessage_11" Level="Info" Message="[&quot;Candidate &quot; &amp; CandidateName &amp; &quot; meets job requirements and has been shortlisted.&quot;]" />
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Skip Candidate">
+                              <ui:LogMessage DisplayName="Candidate Not Shortlisted" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="LogMessage_12" Level="Info" Message="[&quot;Candidate &quot; &amp; CandidateName &amp; &quot; does not meet job requirements and was skipped.&quot;]" />
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                      </Sequence>
                     </Sequence>
                   </ActivityAction>
                 </ui:ForEachRow.Body>
@@ -1106,5 +1265,33 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </uix:NApplicationCard>
+    <Sequence DisplayName="9 - Update Recruitment Tracker with Shortlisted Candidates" sap:VirtualizedContainerService.HintSize="556,220" sap2010:WorkflowViewState.IdRef="Sequence_26">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If DisplayName="Any Candidates Shortlisted?" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="If_13">
+        <If.Condition>
+          <InArgument x:TypeArguments="x:Boolean">[Not (ShortlistedCandidatesDT.Rows.Count = 0)]</InArgument>
+        </If.Condition>
+        <If.Then>
+          <Sequence DisplayName="Write Shortlisted Candidates">
+            <ui:AppendRange DisplayName="Append Shortlisted Candidates to Recruitment Tracker" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="AppendRange_1" SheetName="[&quot;Recruitment Tracker&quot;]" DataTable="[ShortlistedCandidatesDT]">
+              <ui:AppendRange.WorkbookPath>
+                <InArgument x:TypeArguments="x:String">[in_TrackerExcelPath]</InArgument>
+              </ui:AppendRange.WorkbookPath>
+            </ui:AppendRange>
+            <ui:LogMessage DisplayName="Recruitment Tracker Updated" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="LogMessage_13" Level="Info" Message="[&quot;Recruitment tracker updated with &quot; &amp; ShortlistedCount.ToString &amp; &quot; shortlisted candidate(s) for &quot; &amp; JobTitle &amp; &quot; (&quot; &amp; HiringRequestId &amp; &quot;).&quot;]" />
+          </Sequence>
+        </If.Then>
+        <If.Else>
+          <Sequence DisplayName="No Candidates Shortlisted">
+            <ui:LogMessage DisplayName="No Candidates Met Requirements" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="LogMessage_14" Level="Info" Message="[&quot;No candidates met the job requirements for &quot; &amp; JobTitle &amp; &quot;. Recruitment tracker was not updated.&quot;]" />
+          </Sequence>
+        </If.Else>
+      </If>
+    </Sequence>
   </Sequence>
 </Activity>
