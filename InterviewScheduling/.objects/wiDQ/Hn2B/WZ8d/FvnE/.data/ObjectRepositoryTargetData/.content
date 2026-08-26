@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="ed4ixPE-K0in5HFgmGgKCg" Reference="h59fKzpVfkaqLpXMSStpXQ/FvnEck1fCUeX8eqEocNM1A" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" DesignTimeRectangle="38, 75, 120, 40" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd aaname='New event - Calendar - chongkaixin193@gmail.com - Web content' cls='Chrome_WidgetWin_1' title='New event - Calendar - chongkaixin193@gmail.com' /&gt;&lt;ctrl name='New event - Calendar - chongkaixin193@gmail.com' role='document' /&gt;&lt;ctrl name='Event form commands' role='tool bar' /&gt;&lt;ctrl name='Send' role='push button' /&gt;" Guid="347da793-57c6-4156-86c0-aafc4522d6ea" ScopeSelectorArgument="&lt;wnd app='olk.exe' appid='Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows' title='New event - Calendar - chongkaixin193@gmail.com' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="1c7a7501639aefae7e96e205622ec52a.jpg" xmlns="">07ngbqWvQFk-MBnNTWvAPlw</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

@@ -1,0 +1,12 @@
+﻿{
+  "Name": "TODO Indicate — Use ApplicationBrowser (New Outlook)",
+  "Type": "App",
+  "Id": "wiDQdMdVRkKv-Sj3n0FRXA",
+  "Reference": "h59fKzpVfkaqLpXMSStpXQ/wiDQdMdVRkKv-Sj3n0FRXA",
+  "Created": "2026-08-26T16:30:44.6830168Z",
+  "Updated": "2026-08-26T16:30:44.6830168Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

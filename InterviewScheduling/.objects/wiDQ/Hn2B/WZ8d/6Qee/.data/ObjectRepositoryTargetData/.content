@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="yW-E7LMNTU6HjwUI3wwCUg" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" DesignTimeRectangle="339, 494, 35, 35" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd aaname='New event - Calendar - chongkaixin193@gmail.com - Web content' cls='Chrome_WidgetWin_1' title='New event - Calendar - chongkaixin193@gmail.com' /&gt;&lt;ctrl name='New event - Calendar - chongkaixin193@gmail.com' role='document' /&gt;&lt;ctrl name='Selected date August 27, 2026, Today&amp;apos;s date August 27, 2026' role='grouping' /&gt;&lt;ctrl name='Go to next month September' role='push button' /&gt;" Guid="3d2d6732-f17a-4113-9f97-304731e1ba9a" ScopeSelectorArgument="&lt;wnd app='olk.exe' appid='Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows' title='New event - Calendar - chongkaixin193@gmail.com' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="400b8054af4fbc430af2a691ae1fd5ab.jpg" xmlns="">0zaik9JVQYEC0EaMMwWnNLg</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

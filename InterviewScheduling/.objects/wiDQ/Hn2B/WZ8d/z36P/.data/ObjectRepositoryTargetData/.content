@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="VX9ffmQYnkyS9j8HekKhuQ" Reference="h59fKzpVfkaqLpXMSStpXQ/z36PyUbwQU2m0nCwZBTvrQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" DesignTimeRectangle="93, 342, 825, 51" ElementType="Button" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;wnd aaname='New event - Calendar - chongkaixin193@gmail.com - Web content' cls='Chrome_WidgetWin_1' title='New event - Calendar - chongkaixin193@gmail.com' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:title='fuzzy' fuzzylevel:title='0.0' /&gt;&lt;ctrl name='New event - Calendar - chongkaixin193@gmail.com' role='document' matching:name='fuzzy' fuzzylevel:name='0.0' /&gt;&lt;ctrl name='Thu 2026-08-27 3:00 AM - 3:30 AM' role='push button' automationid='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:automationid='fuzzy' fuzzylevel:automationid='0.0' check:text='Thu 2026-08-27 3:00 AM - 3:30 AM' /&gt;" Guid="5fc61e32-0de4-4777-bbd2-db3f232f8c4e" ScopeSelectorArgument="&lt;wnd app='olk.exe' appid='Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows' title='New event - Calendar - chongkaixin193@gmail.com' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target CVScreenId="e28107d6-3857-49cb-a221-e327240d9271" DesignTimeRectangle="108, 356, 273, 23" ElementType="Text" FuzzySelectorArgument="&lt;wnd aaname='New event - Calendar - chongkaixin193@gmail.com - Web content' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' cls='Chrome_WidgetWin_1' title='New event - Calendar - chongkaixin193@gmail.com' matching:title='fuzzy' fuzzylevel:title='0.0' /&gt;&lt;ctrl name='New event - Calendar - chongkaixin193@gmail.com' matching:name='fuzzy' fuzzylevel:name='0.0' role='document' /&gt;&lt;ctrl name='Thu 2026-08-27 3:00 AM - 3:30 AM' matching:name='fuzzy' fuzzylevel:name='0.0' role='push button' /&gt;&lt;ctrl role='text' automationid='' matching:automationid='fuzzy' fuzzylevel:automationid='0.0' /&gt;" Guid="45faa17e-e1ac-4dc4-86b0-13cbe04ae5f1" SearchSteps="FuzzySelector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="80d404ca733c20fa1e045b78ab1691a2.jpg" xmlns="">00uGlJ-CM9E6wMZGs-uPqrw</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

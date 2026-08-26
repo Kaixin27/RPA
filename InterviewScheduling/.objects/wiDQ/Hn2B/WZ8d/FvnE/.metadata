@@ -1,0 +1,14 @@
+﻿{
+  "Name": "TODO Indicate — Click SaveSend button (sends the calendar invitation to HOD and candidate)",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "FvnEck1fCUeX8eqEocNM1A",
+  "Reference": "h59fKzpVfkaqLpXMSStpXQ/FvnEck1fCUeX8eqEocNM1A",
+  "ParentRef": "h59fKzpVfkaqLpXMSStpXQ/WZ8dnqVUxUeLBYp43z4jjg",
+  "Created": "2026-08-26T16:37:42.4845204Z",
+  "Updated": "2026-08-26T16:37:42.4845204Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

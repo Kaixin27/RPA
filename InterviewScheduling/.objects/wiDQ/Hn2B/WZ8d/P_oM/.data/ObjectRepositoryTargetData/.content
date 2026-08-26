@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="jG9eCTb8XkSa30Yxe8WsFQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" DesignTimeRectangle="106, 506, 822, 247" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd aaname='New event - Calendar - chongkaixin193@gmail.com - Web content' cls='Chrome_WidgetWin_1' title='New event - Calendar - chongkaixin193@gmail.com' /&gt;&lt;ctrl name='New event - Calendar - chongkaixin193@gmail.com' role='document' /&gt;&lt;ctrl name='Event body' role='editable text' /&gt;" Guid="7e1a7de8-9304-40d7-97a7-59502aed684c" ScopeSelectorArgument="&lt;wnd app='olk.exe' appid='Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows' title='New event - Calendar - chongkaixin193@gmail.com' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="c1e9361b925b18503b972ad0af8cfd3c.jpg" xmlns="">0wuWo8uw7_0yk5cYfBvXfwA</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">TypeInto</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

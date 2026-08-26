@@ -1,0 +1,14 @@
+﻿{
+  "Name": "TODO Indicate — Type Start date field (format yyyy-MM-dd, e.g. 2026-09-01)",
+  "Type": "Element",
+  "TaxonomyType": "Dropdown",
+  "Id": "_r41_bSw-ky8Sjb3F4XfUA",
+  "Reference": "h59fKzpVfkaqLpXMSStpXQ/_r41_bSw-ky8Sjb3F4XfUA",
+  "ParentRef": "h59fKzpVfkaqLpXMSStpXQ/WZ8dnqVUxUeLBYp43z4jjg",
+  "Created": "2026-08-26T16:35:22.6641256Z",
+  "Updated": "2026-08-26T16:35:22.6641256Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

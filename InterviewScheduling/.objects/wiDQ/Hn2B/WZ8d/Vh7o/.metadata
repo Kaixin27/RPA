@@ -1,0 +1,14 @@
+﻿{
+  "Name": "TODO Indicate — TypeSelect Start time field (dropdown — try TypeInto first, switch to Select Item if it doesn't take typed text)",
+  "Type": "Element",
+  "TaxonomyType": "Dropdown",
+  "Id": "Vh7o4T0ujUKSopoltHF9gw",
+  "Reference": "h59fKzpVfkaqLpXMSStpXQ/Vh7o4T0ujUKSopoltHF9gw",
+  "ParentRef": "h59fKzpVfkaqLpXMSStpXQ/WZ8dnqVUxUeLBYp43z4jjg",
+  "Created": "2026-08-26T16:36:06.6446808Z",
+  "Updated": "2026-08-26T16:36:06.6446808Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

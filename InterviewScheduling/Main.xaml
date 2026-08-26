@@ -1,0 +1,614 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:sd2="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:uga="clr-namespace:UiPath.GSuite.Activities;assembly=UiPath.GSuite.Activities" xmlns:ugace="clr-namespace:UiPath.GSuite.Activities.Calendar.Enums;assembly=UiPath.GSuite.Activities" xmlns:ugacm="clr-namespace:UiPath.GSuite.Activities.Calendar.Models;assembly=UiPath.GSuite.Activities" xmlns:ugcm="clr-namespace:UiPath.GSuite.Calendar.Models;assembly=UiPath.GSuite" xmlns:ugage="clr-namespace:UiPath.GSuite.Activities.Gmail.Enums;assembly=UiPath.GSuite.Activities" xmlns:upr="clr-namespace:UiPath.Platform.ResourceHandling;assembly=UiPath.Platform" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.GSuite.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="UiPathEventConnector" Type="InArgument(x:String)" />
+    <x:Property Name="UiPathEvent" Type="InArgument(x:String)" />
+    <x:Property Name="UiPathEventObjectType" Type="InArgument(x:String)" />
+    <x:Property Name="UiPathEventObjectId" Type="InArgument(x:String)" />
+    <x:Property Name="UiPathAdditionalEventData" Type="InArgument(x:String)" />
+  </x:Members>
+  <this:Main.UiPathEventConnector>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Main.UiPathEventConnector>
+  <this:Main.UiPathEvent>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Main.UiPathEvent>
+  <this:Main.UiPathEventObjectType>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Main.UiPathEventObjectType>
+  <this:Main.UiPathEventObjectId>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Main.UiPathEventObjectId>
+  <this:Main.UiPathAdditionalEventData>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Main.UiPathAdditionalEventData>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>UiPath.Shared.Activities.ConnectionService.Contracts</x:String>
+      <x:String>UiPath.GSuite.Calendar.Models</x:String>
+      <x:String>UiPath.GSuite.Activities</x:String>
+      <x:String>UiPath.GSuite.Activities.Calendar.Enums</x:String>
+      <x:String>UiPath.GSuite.Activities.Calendar.Models</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.GSuite</AssemblyReference>
+      <AssemblyReference>UiPath.GSuite.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1141,11500" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd2:DataTable" Name="CandidatesDT" />
+      <Variable x:TypeArguments="x:String" Name="CandidateName" />
+      <Variable x:TypeArguments="x:String" Name="CandidateEmail" />
+      <Variable x:TypeArguments="x:String" Name="Position" />
+      <Variable x:TypeArguments="x:Boolean" Default="True" Name="CanProceed" />
+      <Variable x:TypeArguments="scg:List(ugcm:GSuiteEventItem)" Name="HRBusyEvents" />
+      <Variable x:TypeArguments="scg:List(ugcm:GSuiteEventItem)" Name="HODBusyEvents" />
+      <Variable x:TypeArguments="sd2:DataTable" Name="AvailableSlots" />
+      <Variable x:TypeArguments="x:String" Name="SlotsSummaryText" />
+      <Variable x:TypeArguments="s:DateTime" Name="SelectedInterviewStart" />
+      <Variable x:TypeArguments="s:DateTime" Name="SelectedInterviewEnd" />
+      <Variable x:TypeArguments="x:String" Name="InvitationSubject" />
+      <Variable x:TypeArguments="x:String" Name="InvitationBody" />
+      <Variable x:TypeArguments="x:String" Name="InvitationTemplateRawText" />
+      <Variable x:TypeArguments="x:String" Name="MeetingTitle" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:ManualTrigger Result="{x:Null}" DisplayName="Manual Trigger" sap:VirtualizedContainerService.HintSize="596,79" sap2010:WorkflowViewState.IdRef="ManualTrigger_1" />
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="TODO Indicate — Use ApplicationBrowser (New O" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="596,11398" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" OpenMode="IfNotOpen" ScopeGuid="c1a1e2f0-6b6e-4a1a-9a8e-1f2b3c4d5e6f" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="594,11151" sap2010:WorkflowViewState.IdRef="Sequence_27">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:LogMessage DisplayName="STAGE 1 - Login to HR Outlook" sap:VirtualizedContainerService.HintSize="560,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Stage 1 Completed - HR Outlook accessed successfully.&quot;]" />
+            <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Interview Scheduling" DisplayName="Message Box - Stage 1 Complete" sap:VirtualizedContainerService.HintSize="560,123" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[&quot;Stage 1 Completed - HR Outlook accessed successfully.&quot;]" />
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="TODO Indicate — Click Calendar navigation icon (left rail)" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="560,194" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="c1a1e2f0-6b6e-4a1a-9a8e-1f2b3c4d5e6f" Version="V5">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable ContentHash="OK7hhUyAmEKYaiKYl4a6cw" DesignTimeRectangle="13, 129, 50, 51" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd aaname='Mail - Kai Xin - Outlook - Web content' cls='Chrome_WidgetWin_1' title='Mail - Kai Xin - Outlook' /&gt;&lt;ctrl name='Mail - Kai Xin - Outlook' role='document' /&gt;&lt;ctrl name='left-rail-appbar' role='grouping' /&gt;&lt;ctrl name='Calendar' role='grouping' /&gt;&lt;ctrl name='Calendar' role='push button' /&gt;" Guid="56beeb1d-a73d-4223-aedb-127ddd6ad8cd" InformativeScreenshot="68ff1dbd49a55f29fe1647dcd05f90cd.jpg" Reference="h59fKzpVfkaqLpXMSStpXQ/YdnDLLpPhEKvjCLQjgjTig" ScopeSelectorArgument="&lt;wnd app='olk.exe' appid='Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows' title='Mail - Kai Xin - Outlook' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <ui:LogMessage DisplayName="STAGE 2 - Open Outlook Calendar" sap:VirtualizedContainerService.HintSize="560,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[$&quot;Stage 2 Completed - Outlook Calendar opened successfully.{vbCrLf}Processing: retrieving HR and HOD calendar events, then calculating HR and HOD available interview slots...&quot;]" />
+            <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Interview Scheduling" DisplayName="Message Box - Stage 2 Complete" sap:VirtualizedContainerService.HintSize="560,123" sap2010:WorkflowViewState.IdRef="MessageBox_2" Text="[$&quot;Stage 2 Completed - Outlook Calendar opened successfully.{vbCrLf}Processing: retrieving HR and HOD calendar events, then calculating HR and HOD available interview slots...&quot;]" />
+            <TryCatch DisplayName="Read Recruitment Tracker (guarded)" sap:VirtualizedContainerService.HintSize="560,770" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+              <TryCatch.Try>
+                <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="450,278" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:ReadRange AddHeaders="True" DataTable="[CandidatesDT]" DisplayName="Read Recruitment Tracker Excel" sap:VirtualizedContainerService.HintSize="416,218" sap2010:WorkflowViewState.IdRef="ReadRange_1" Range="A4" SheetName="Recruitment Tracker" WorkbookPath="C:\RPA2\CandidateSourcingAndScreening\Data\RecruitmentTracker.xlsx" />
+                </Sequence>
+              </TryCatch.Try>
+              <TryCatch.Catches>
+                <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                  <ActivityAction x:TypeArguments="s:Exception">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
+                    </ActivityAction.Argument>
+                    <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="450,228" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <Assign x:TypeArguments="x:Boolean" DisplayName="Set CanProceed False - Excel Error" sap:VirtualizedContainerService.HintSize="416,54" sap2010:WorkflowViewState.IdRef="Assign_1" To="[CanProceed]" Value="[False]" />
+                      <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Interview Scheduling" DisplayName="Message Box - Excel Read Failed" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="MessageBox_3" Text="[$&quot;Could not read RecruitmentTracker.xlsx: {ex.Message}&quot;]" />
+                    </Sequence>
+                  </ActivityAction>
+                </Catch>
+              </TryCatch.Catches>
+              <TryCatch.Finally>
+                <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_28">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </TryCatch.Finally>
+            </TryCatch>
+            <If Condition="[CanProceed AndAlso CandidatesDT.Rows.Count = 0]" DisplayName="Check Candidate Found" sap:VirtualizedContainerService.HintSize="560,1317" sap2010:WorkflowViewState.IdRef="If_1">
+              <If.Then>
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="522,228" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Assign x:TypeArguments="x:Boolean" DisplayName="Set CanProceed False - No Candidate" sap:VirtualizedContainerService.HintSize="488,54" sap2010:WorkflowViewState.IdRef="Assign_2" To="[CanProceed]" Value="[False]" />
+                  <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Interview Scheduling" DisplayName="Message Box - No Candidate Found" sap:VirtualizedContainerService.HintSize="488,114" sap2010:WorkflowViewState.IdRef="MessageBox_4" Text="[&quot;No candidates found in RecruitmentTracker.xlsx. Cannot schedule an interview.&quot;]" />
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="522,950" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <If Condition="[CanProceed]" DisplayName="Only If Excel Read Succeeded" sap:VirtualizedContainerService.HintSize="488,890" sap2010:WorkflowViewState.IdRef="If_2">
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,670" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Assign x:TypeArguments="x:String" DisplayName="Set Candidate Name" sap:VirtualizedContainerService.HintSize="452,54" sap2010:WorkflowViewState.IdRef="Assign_3" To="[CandidateName]" Value="[CandidatesDT.Rows(0)(&quot;Candidate Name&quot;).ToString().Trim()]" />
+                        <Assign x:TypeArguments="x:String" DisplayName="Set Candidate Email" sap:VirtualizedContainerService.HintSize="452,54" sap2010:WorkflowViewState.IdRef="Assign_4" To="[CandidateEmail]" Value="[CandidatesDT.Rows(0)(&quot;Candidate Email&quot;).ToString().Trim()]" />
+                        <Assign x:TypeArguments="x:String" DisplayName="Set Position" sap:VirtualizedContainerService.HintSize="452,54" sap2010:WorkflowViewState.IdRef="Assign_5" To="[Position]" Value="[CandidatesDT.Rows(0)(&quot;Position&quot;).ToString().Trim()]" />
+                        <If Condition="[String.IsNullOrWhiteSpace(CandidateName) OrElse String.IsNullOrWhiteSpace(CandidateEmail) OrElse String.IsNullOrWhiteSpace(Position)]" DisplayName="Check Candidate Fields Complete" sap:VirtualizedContainerService.HintSize="452,448" sap2010:WorkflowViewState.IdRef="If_3">
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,228" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <Assign x:TypeArguments="x:Boolean" DisplayName="Set CanProceed False - Incomplete Candidate Data" sap:VirtualizedContainerService.HintSize="416,54" sap2010:WorkflowViewState.IdRef="Assign_6" To="[CanProceed]" Value="[False]" />
+                              <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Interview Scheduling" DisplayName="Message Box - Incomplete Candidate Data" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="MessageBox_5" Text="[&quot;Candidate Name, Candidate Email or Position is blank in RecruitmentTracker.xlsx. Cannot schedule an interview.&quot;]" />
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_29">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,90" sap2010:WorkflowViewState.IdRef="Sequence_30">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                </Sequence>
+              </If.Else>
+            </If>
+            <If Condition="[CanProceed]" DisplayName="STAGE 3 - Retrieve Available Interview Slots" sap:VirtualizedContainerService.HintSize="560,3142" sap2010:WorkflowViewState.IdRef="If_4">
+              <If.Then>
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="522,2913" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <TryCatch DisplayName="Retrieve HR and HOD Busy Events (guarded)" sap:VirtualizedContainerService.HintSize="488,1296" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+                    <TryCatch.Try>
+                      <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="450,804" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <uga:GetEventListConnections Calendar="{x:Null}" ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" SimpleSearch="{x:Null}" AuthScopesInvalid="False" BrowserCalendarFriendlyName="chongkaixin193@gmail.com" BrowserCalendarId="chongkaixin193@gmail.com" CalendarInputMode="Browse" ConnectionId="3dc0fdf8-8e27-448e-b7bb-312873601ae9" DisplayName="Get HR Busy Events (chongkaixin193@gmail.com)" EndDate="[New DateTimeOffset(2026, 9, 11, 0, 0, 0, TimeSpan.Zero)]" EventList="[HRBusyEvents]" sap:VirtualizedContainerService.HintSize="416,289" sap2010:WorkflowViewState.IdRef="GetEventListConnections_1" MaxResults="0" PreferredReturnTimezone="UTC" ReturnRecurring="True" StartDate="[New DateTimeOffset(2026, 9, 1, 0, 0, 0, TimeSpan.Zero)]" UseConnectionService="True">
+                          <uga:GetEventListConnections.CalendarArgument>
+                            <ugacm:CalendarArgument Backup="{x:Reference __ReferenceID0}" ConnectionDescriptor="{x:Null}" Existing="{x:Null}" BrowserId="chongkaixin193@gmail.com" ConnectionKey="3dc0fdf8-8e27-448e-b7bb-312873601ae9" FriendlyName="chongkaixin193@gmail.com" InputMode="Browse" />
+                          </uga:GetEventListConnections.CalendarArgument>
+                          <uga:GetEventListConnections.CalendarIdBackup>
+                            <usau:BackupSlot x:TypeArguments="ugace:ECalendarMode" x:Name="__ReferenceID0" StoredValue="Browse">
+                              <usau:BackupSlot.BackupValues>
+                                <scg:Dictionary x:TypeArguments="ugace:ECalendarMode, scg:List(x:Object)" />
+                              </usau:BackupSlot.BackupValues>
+                            </usau:BackupSlot>
+                          </uga:GetEventListConnections.CalendarIdBackup>
+                        </uga:GetEventListConnections>
+                        <uga:GetEventListConnections Calendar="{x:Null}" ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" SimpleSearch="{x:Null}" AuthScopesInvalid="False" BrowserCalendarFriendlyName="kaixinnnn27@gmail.com" BrowserCalendarId="kaixinnnn27@gmail.com" CalendarInputMode="Browse" ConnectionId="27b4db98-6742-41cb-8d98-77153c00af7b" DisplayName="Get HOD Busy Events (kaixinnnn27@gmail.com)" EndDate="[New DateTimeOffset(2026, 9, 11, 0, 0, 0, TimeSpan.Zero)]" EventList="[HODBusyEvents]" sap:VirtualizedContainerService.HintSize="416,289" sap2010:WorkflowViewState.IdRef="GetEventListConnections_2" MaxResults="0" PreferredReturnTimezone="UTC" ReturnRecurring="True" StartDate="[New DateTimeOffset(2026, 9, 1, 0, 0, 0, TimeSpan.Zero)]" UseConnectionService="True">
+                          <uga:GetEventListConnections.CalendarArgument>
+                            <ugacm:CalendarArgument Backup="{x:Reference __ReferenceID1}" ConnectionDescriptor="{x:Null}" Existing="{x:Null}" BrowserId="kaixinnnn27@gmail.com" ConnectionKey="27b4db98-6742-41cb-8d98-77153c00af7b" FriendlyName="kaixinnnn27@gmail.com" InputMode="Browse" />
+                          </uga:GetEventListConnections.CalendarArgument>
+                          <uga:GetEventListConnections.CalendarIdBackup>
+                            <usau:BackupSlot x:TypeArguments="ugace:ECalendarMode" x:Name="__ReferenceID1" StoredValue="Browse">
+                              <usau:BackupSlot.BackupValues>
+                                <scg:Dictionary x:TypeArguments="ugace:ECalendarMode, scg:List(x:Object)" />
+                              </usau:BackupSlot.BackupValues>
+                            </usau:BackupSlot>
+                          </uga:GetEventListConnections.CalendarIdBackup>
+                        </uga:GetEventListConnections>
+                        <ui:LogMessage DisplayName="Log - Retrieved HR and HOD calendar events" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[$&quot;Retrieved {HRBusyEvents.Count} HR event(s) and {HODBusyEvents.Count} HOD event(s).&quot;]" />
+                      </Sequence>
+                    </TryCatch.Try>
+                    <TryCatch.Catches>
+                      <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+                        <ActivityAction x:TypeArguments="s:Exception">
+                          <ActivityAction.Argument>
+                            <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
+                          </ActivityAction.Argument>
+                          <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="450,228" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <Assign x:TypeArguments="x:Boolean" DisplayName="Set CanProceed False - Calendar Error" sap:VirtualizedContainerService.HintSize="416,54" sap2010:WorkflowViewState.IdRef="Assign_7" To="[CanProceed]" Value="[False]" />
+                            <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Interview Scheduling" DisplayName="Message Box - Calendar Retrieval Failed" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="MessageBox_6" Text="[$&quot;Could not retrieve HR/HOD calendar events: {ex.Message}&quot;]" />
+                          </Sequence>
+                        </ActivityAction>
+                      </Catch>
+                    </TryCatch.Catches>
+                    <TryCatch.Finally>
+                      <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_31">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Sequence>
+                    </TryCatch.Finally>
+                  </TryCatch>
+                  <If Condition="[CanProceed]" DisplayName="Only If Calendar Retrieval Succeeded" sap:VirtualizedContainerService.HintSize="488,1557" sap2010:WorkflowViewState.IdRef="If_5">
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,1337" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim resultTable As New DataTable()&#xA;resultTable.Columns.Add(&quot;SlotDate&quot;, GetType(DateTime))&#xA;resultTable.Columns.Add(&quot;StartDateTime&quot;, GetType(DateTime))&#xA;resultTable.Columns.Add(&quot;EndDateTime&quot;, GetType(DateTime))&#xA;resultTable.Columns.Add(&quot;DisplayText&quot;, GetType(String))&#xA;Dim rangeStart As DateTime = New DateTime(2026, 9, 1)&#xA;Dim rangeEnd As DateTime = New DateTime(2026, 9, 10)&#xA;Dim hourStarts As Integer() = New Integer() {9, 10, 11, 13, 14, 15, 16}&#xA;Dim summaryLines As New List(Of String)&#xA;Dim currentDay As DateTime = rangeStart&#xA;While currentDay &lt;= rangeEnd&#xA;    If currentDay.DayOfWeek &lt;&gt; DayOfWeek.Saturday AndAlso currentDay.DayOfWeek &lt;&gt; DayOfWeek.Sunday Then&#xA;        For Each h As Integer In hourStarts&#xA;            Dim slotStart As DateTime = currentDay.AddHours(h)&#xA;            Dim slotEnd As DateTime = slotStart.AddHours(1)&#xA;            Dim conflict As Boolean = False&#xA;            For Each ev In hrEvents&#xA;                If slotStart &lt; ev.EndDateTime AndAlso slotEnd &gt; ev.StartDateTime Then&#xA;                    conflict = True&#xA;                    Exit For&#xA;                End If&#xA;            Next&#xA;            If Not conflict Then&#xA;                For Each ev In hodEvents&#xA;                    If slotStart &lt; ev.EndDateTime AndAlso slotEnd &gt; ev.StartDateTime Then&#xA;                        conflict = True&#xA;                        Exit For&#xA;                    End If&#xA;                Next&#xA;            End If&#xA;            If Not conflict Then&#xA;                Dim newRow As DataRow = resultTable.NewRow()&#xA;                Dim displayText As String = slotStart.ToString(&quot;dd/MM/yyyy&quot;) &amp; &quot; | &quot; &amp; slotStart.ToString(&quot;h:mm tt&quot;) &amp; &quot; - &quot; &amp; slotEnd.ToString(&quot;h:mm tt&quot;)&#xA;                newRow(&quot;SlotDate&quot;) = slotStart.Date&#xA;                newRow(&quot;StartDateTime&quot;) = slotStart&#xA;                newRow(&quot;EndDateTime&quot;) = slotEnd&#xA;                newRow(&quot;DisplayText&quot;) = displayText&#xA;                resultTable.Rows.Add(newRow)&#xA;                summaryLines.Add(displayText)&#xA;            End If&#xA;        Next&#xA;    End If&#xA;    currentDay = currentDay.AddDays(1)&#xA;End While&#xA;availableSlots = resultTable&#xA;If summaryLines.Count = 0 Then&#xA;    summaryText = &quot;No common available interview slots were found.&quot;&#xA;Else&#xA;    summaryText = String.Join(Environment.NewLine, summaryLines) &amp; Environment.NewLine &amp; Environment.NewLine &amp; &quot;Total available slots: &quot; &amp; resultTable.Rows.Count.ToString()&#xA;End If" DisplayName="Compute Available Interview Slots" sap:VirtualizedContainerService.HintSize="452,287" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+                          <ui:InvokeCode.Arguments>
+                            <InArgument x:TypeArguments="scg:List(ugcm:GSuiteEventItem)" x:Key="hrEvents">[HRBusyEvents]</InArgument>
+                            <InArgument x:TypeArguments="scg:List(ugcm:GSuiteEventItem)" x:Key="hodEvents">[HODBusyEvents]</InArgument>
+                            <OutArgument x:TypeArguments="sd2:DataTable" x:Key="availableSlots">[AvailableSlots]</OutArgument>
+                            <OutArgument x:TypeArguments="x:String" x:Key="summaryText">[SlotsSummaryText]</OutArgument>
+                          </ui:InvokeCode.Arguments>
+                        </ui:InvokeCode>
+                        <ui:LogMessage DisplayName="Log - Calculated common interview slots" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[$&quot;Calculated {AvailableSlots.Rows.Count} common interview slot(s).&quot;]" />
+                        <If Condition="[AvailableSlots.Rows.Count = 0]" DisplayName="Check Slots Found" sap:VirtualizedContainerService.HintSize="452,815" sap2010:WorkflowViewState.IdRef="If_6">
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,228" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <Assign x:TypeArguments="x:Boolean" DisplayName="Set CanProceed False - No Slots" sap:VirtualizedContainerService.HintSize="416,54" sap2010:WorkflowViewState.IdRef="Assign_8" To="[CanProceed]" Value="[False]" />
+                              <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Interview Scheduling" DisplayName="Message Box - No Common Slot" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="MessageBox_7" Text="[&quot;No common interview slot is available for HR and HOD within the selected period.&quot;]" />
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,457" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <Assign x:TypeArguments="s:DateTime" DisplayName="Set Selected Interview Start (earliest slot)" sap:VirtualizedContainerService.HintSize="416,54" sap2010:WorkflowViewState.IdRef="Assign_9" To="[SelectedInterviewStart]" Value="[CType(AvailableSlots.Rows(0)(&quot;StartDateTime&quot;), DateTime)]" />
+                              <Assign x:TypeArguments="s:DateTime" DisplayName="Set Selected Interview End (earliest slot)" sap:VirtualizedContainerService.HintSize="416,54" sap2010:WorkflowViewState.IdRef="Assign_10" To="[SelectedInterviewEnd]" Value="[CType(AvailableSlots.Rows(0)(&quot;EndDateTime&quot;), DateTime)]" />
+                              <ui:LogMessage DisplayName="Log - Selected interview slot" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[$&quot;Selected interview slot: {SelectedInterviewStart.ToString(&quot;dd/MM/yyyy h:mm tt&quot;)} - {SelectedInterviewEnd.ToString(&quot;h:mm tt&quot;)}&quot;]" />
+                              <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Interview Scheduling" DisplayName="Message Box - Stage 3 Complete" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="MessageBox_8" Text="[$&quot;Stage 3 Completed - {AvailableSlots.Rows.Count} available interview slots retrieved.{vbCrLf}{vbCrLf}{SlotsSummaryText}{vbCrLf}{vbCrLf}Selected Interview Slot:{vbCrLf}{SelectedInterviewStart.ToString(&quot;dd/MM/yyyy&quot;)} | {SelectedInterviewStart.ToString(&quot;h:mm tt&quot;)} - {SelectedInterviewEnd.ToString(&quot;h:mm tt&quot;)}&quot;]" />
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,90" sap2010:WorkflowViewState.IdRef="Sequence_22">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="522,90" sap2010:WorkflowViewState.IdRef="Sequence_32">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </If.Else>
+            </If>
+            <If Condition="[CanProceed]" DisplayName="Proceed With Meeting Creation and Invitation" sap:VirtualizedContainerService.HintSize="560,5072" sap2010:WorkflowViewState.IdRef="If_7">
+              <If.Then>
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="558,4852" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <TryCatch DisplayName="STAGE 4 - Create Outlook Meeting (guarded)" sap:VirtualizedContainerService.HintSize="524,1340" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+                    <TryCatch.Try>
+                      <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="450,848" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Assign x:TypeArguments="x:String" DisplayName="Set Meeting Title" sap:VirtualizedContainerService.HintSize="416,54" sap2010:WorkflowViewState.IdRef="Assign_16" To="[MeetingTitle]" Value="[$&quot;Interview - {Position} - {CandidateName}&quot;]" />
+                        <uga:CreateEventConnections Calendar="{x:Null}" ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" Description="{x:Null}" Location="{x:Null}" OptionalAttendees="{x:Null}" Recurrence="{x:Null}" ResourceAttendees="{x:Null}" Result="{x:Null}" AddConferenceData="False" AllDayEvent="False" AuthScopesInvalid="False" BrowserCalendarFriendlyName="chongkaixin193@gmail.com" BrowserCalendarId="chongkaixin193@gmail.com" CalendarInputMode="Browse" ConnectionId="3dc0fdf8-8e27-448e-b7bb-312873601ae9" DisplayName="Create Meeting via Google Calendar API (chongkaixin193@gmail.com, organizer)" EndDateTime="[New DateTimeOffset(SelectedInterviewEnd, TimeSpan.FromHours(8))]" GuestCanInviteOthers="True" GuestCanModifyEvent="False" GuestCanSeeAttendeesList="True" sap:VirtualizedContainerService.HintSize="416,445" sap2010:WorkflowViewState.IdRef="CreateEventConnections_1" PreferredReturnTimezone="UTC" RequiredAttendees="[New String() {&quot;kaixinnnn27@gmail.com&quot;, CandidateEmail}]" SendNotification="ALL" ShowAs="Opaque" StartDateTime="[New DateTimeOffset(SelectedInterviewStart, TimeSpan.FromHours(8))]" Status="CONFIRMED" Timezone="Asia/Kuala_Lumpur" Title="[MeetingTitle]" UseConnectionService="True" Visibility="DEFAULT">
+                          <uga:CreateEventConnections.CalendarArgument>
+                            <ugacm:CalendarArgument Backup="{x:Reference __ReferenceID2}" ConnectionDescriptor="{x:Null}" Existing="{x:Null}" BrowserId="chongkaixin193@gmail.com" ConnectionKey="3dc0fdf8-8e27-448e-b7bb-312873601ae9" FriendlyName="chongkaixin193@gmail.com" InputMode="Browse" />
+                          </uga:CreateEventConnections.CalendarArgument>
+                          <uga:CreateEventConnections.CalendarIdBackup>
+                            <usau:BackupSlot x:TypeArguments="ugace:ECalendarMode" x:Name="__ReferenceID2" StoredValue="Browse">
+                              <usau:BackupSlot.BackupValues>
+                                <scg:Dictionary x:TypeArguments="ugace:ECalendarMode, scg:List(x:Object)" />
+                              </usau:BackupSlot.BackupValues>
+                            </usau:BackupSlot>
+                          </uga:CreateEventConnections.CalendarIdBackup>
+                        </uga:CreateEventConnections>
+                        <ui:LogMessage DisplayName="Log - Interview meeting created via API" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[$&quot;Interview meeting created for {CandidateName} on {SelectedInterviewStart.ToString(&quot;dd/MM/yyyy h:mm tt&quot;)}. Calendar invitation sent to HOD and candidate.&quot;]" />
+                        <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Interview Scheduling" DisplayName="Message Box - Stage 4 Complete" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="MessageBox_9" Text="[&quot;Stage 4 Completed - Outlook interview meeting created successfully.&quot;]" />
+                      </Sequence>
+                    </TryCatch.Try>
+                    <TryCatch.Catches>
+                      <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_3">
+                        <ActivityAction x:TypeArguments="s:Exception">
+                          <ActivityAction.Argument>
+                            <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
+                          </ActivityAction.Argument>
+                          <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="450,228" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <Assign x:TypeArguments="x:Boolean" DisplayName="Set CanProceed False - Meeting Creation Error" sap:VirtualizedContainerService.HintSize="416,54" sap2010:WorkflowViewState.IdRef="Assign_11" To="[CanProceed]" Value="[False]" />
+                            <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Interview Scheduling" DisplayName="Message Box - Meeting Creation Failed" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="MessageBox_10" Text="[$&quot;Could not create the Outlook interview meeting: {ex.Message}&quot;]" />
+                          </Sequence>
+                        </ActivityAction>
+                      </Catch>
+                    </TryCatch.Catches>
+                    <TryCatch.Finally>
+                      <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Sequence>
+                    </TryCatch.Finally>
+                  </TryCatch>
+                  <If Condition="[CanProceed]" DisplayName="Only If Meeting Creation Succeeded" sap:VirtualizedContainerService.HintSize="524,3452" sap2010:WorkflowViewState.IdRef="If_8">
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="522,3232" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:ReadTextFile File="{x:Null}" Content="[InvitationTemplateRawText]" DisplayName="STAGE 5 - Read Interview Invitation Template" FileName="interview_invite_template.txt" sap:VirtualizedContainerService.HintSize="488,124" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />
+                        <Assign x:TypeArguments="x:String" DisplayName="Extract Subject From Template" sap:VirtualizedContainerService.HintSize="488,54" sap2010:WorkflowViewState.IdRef="Assign_12" To="[InvitationSubject]" Value="[InvitationTemplateRawText.Replace(vbCrLf, vbLf).Split(vbLf)(0).Replace(&quot;Subject: &quot;, &quot;&quot;).Trim()]" />
+                        <Assign x:TypeArguments="x:String" DisplayName="Extract Body From Template" sap:VirtualizedContainerService.HintSize="488,54" sap2010:WorkflowViewState.IdRef="Assign_13" To="[InvitationBody]" Value="[String.Join(vbCrLf, InvitationTemplateRawText.Replace(vbCrLf, vbLf).Split(vbLf).Skip(2))]" />
+                        <Assign x:TypeArguments="x:String" DisplayName="Replace Subject Placeholders" sap:VirtualizedContainerService.HintSize="488,54" sap2010:WorkflowViewState.IdRef="Assign_14" To="[InvitationSubject]" Value="[InvitationSubject.Replace(&quot;[Position]&quot;, Position).Replace(&quot;[Candidate Name]&quot;, CandidateName)]" />
+                        <Assign x:TypeArguments="x:String" DisplayName="Replace Body Placeholders" sap:VirtualizedContainerService.HintSize="488,54" sap2010:WorkflowViewState.IdRef="Assign_15" To="[InvitationBody]" Value="[InvitationBody.Replace(&quot;[Candidate Name]&quot;, CandidateName).Replace(&quot;[Position]&quot;, Position).Replace(&quot;[Interview Date]&quot;, SelectedInterviewStart.ToString(&quot;d MMMM yyyy&quot;)).Replace(&quot;[Start Time]&quot;, SelectedInterviewStart.ToString(&quot;h:mm tt&quot;)).Replace(&quot;[End Time]&quot;, SelectedInterviewEnd.ToString(&quot;h:mm tt&quot;))]" />
+                        <ui:LogMessage DisplayName="Log - Interview invitation generated" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[$&quot;Interview invitation generated. Subject: {InvitationSubject}&quot;]" />
+                        <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Interview Scheduling" DisplayName="Message Box - Stage 5 Complete" sap:VirtualizedContainerService.HintSize="488,123" sap2010:WorkflowViewState.IdRef="MessageBox_11" Text="[$&quot;Stage 5 Completed - Interview invitation generated successfully.{vbCrLf}{vbCrLf}Subject: {InvitationSubject}&quot;]" />
+                        <If Condition="[String.IsNullOrWhiteSpace(CandidateEmail) OrElse String.IsNullOrWhiteSpace(InvitationSubject) OrElse String.IsNullOrWhiteSpace(InvitationBody) OrElse SelectedInterviewStart = DateTime.MinValue OrElse SelectedInterviewEnd = DateTime.MinValue]" DisplayName="STAGE 6 - Check Required Fields Before Sending" sap:VirtualizedContainerService.HintSize="488,2534" sap2010:WorkflowViewState.IdRef="If_9">
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,174" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Interview Scheduling" DisplayName="Message Box - Missing Required Field" sap:VirtualizedContainerService.HintSize="452,114" sap2010:WorkflowViewState.IdRef="MessageBox_12" Text="[&quot;Stage 6 stopped - candidate email, invitation subject/body or selected slot is blank. Nothing was sent.&quot;]" />
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,2230" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <TryCatch DisplayName="Send Interview Invitation (guarded)" sap:VirtualizedContainerService.HintSize="452,2170" sap2010:WorkflowViewState.IdRef="TryCatch_4">
+                                <TryCatch.Try>
+                                  <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="450,1741" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <uga:SendEmailConnections ArgumentAttachmentPaths="{x:Null}" ArgumentAttachments="{x:Null}" AttachmentPaths="{x:Null}" Bcc="{x:Null}" Body="{x:Null}" ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" ReplyTo="{x:Null}" SingleAttachment="{x:Null}" AttachmentInputMode="UseExisting" AuthScopesInvalid="False" Cc="[New String() {&quot;kaixinnnn27@gmail.com&quot;}]" ConnectionId="3dc0fdf8-8e27-448e-b7bb-312873601ae9" DisplayName="Send Invitation Email (chongkaixin193@gmail.com)" sap:VirtualizedContainerService.HintSize="416,414" sap2010:WorkflowViewState.IdRef="SendEmailConnections_1" Importance="Normal" InputType="TEXT" SaveAsDraft="False" Subject="[InvitationSubject]" TextBody="[InvitationBody]" To="[New String() {CandidateEmail}]" UseConnectionService="True">
+                                      <uga:SendEmailConnections.Attachments>
+                                        <InArgument x:TypeArguments="scg:IEnumerable(upr:IResource)" />
+                                      </uga:SendEmailConnections.Attachments>
+                                      <uga:SendEmailConnections.AttachmentsBackup>
+                                        <usau:BackupSlot x:TypeArguments="ugage:AttachmentInputMode" StoredValue="UseExisting">
+                                          <usau:BackupSlot.BackupValues>
+                                            <scg:Dictionary x:TypeArguments="ugage:AttachmentInputMode, scg:List(x:Object)" />
+                                          </usau:BackupSlot.BackupValues>
+                                        </usau:BackupSlot>
+                                      </uga:SendEmailConnections.AttachmentsBackup>
+                                      <uga:SendEmailConnections.InputTypeBackup>
+                                        <usau:BackupSlot x:TypeArguments="ugage:BodyInputType" StoredValue="TEXT">
+                                          <usau:BackupSlot.BackupValues>
+                                            <scg:Dictionary x:TypeArguments="ugage:BodyInputType, scg:List(x:Object)" />
+                                          </usau:BackupSlot.BackupValues>
+                                        </usau:BackupSlot>
+                                      </uga:SendEmailConnections.InputTypeBackup>
+                                    </uga:SendEmailConnections>
+                                    <ui:LogMessage DisplayName="Log - Interview invitation sent" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[$&quot;Interview invitation sent to {CandidateEmail} (HOD copied).&quot;]" />
+                                    <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Interview Scheduling" DisplayName="Message Box - Stage 6 Complete" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="MessageBox_13" Text="[&quot;Stage 6 Completed - Interview invitation sent to candidate successfully.&quot;]" />
+                                  </Sequence>
+                                </TryCatch.Try>
+                                <TryCatch.Catches>
+                                  <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_4">
+                                    <ActivityAction x:TypeArguments="s:Exception">
+                                      <ActivityAction.Argument>
+                                        <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
+                                      </ActivityAction.Argument>
+                                      <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <ui:MessageBox ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" Caption="Interview Scheduling" DisplayName="Message Box - Send Failed" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="MessageBox_14" Text="[$&quot;Could not send the interview invitation: {ex.Message}&quot;]" />
+                                      </Sequence>
+                                    </ActivityAction>
+                                  </Catch>
+                                </TryCatch.Catches>
+                                <TryCatch.Finally>
+                                  <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_24">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                  </Sequence>
+                                </TryCatch.Finally>
+                              </TryCatch>
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="522,90" sap2010:WorkflowViewState.IdRef="Sequence_25">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="558,90" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </If.Else>
+            </If>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.OCREngine>
+        <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+          <ActivityFunc.Argument>
+            <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+          </ActivityFunc.Argument>
+        </ActivityFunc>
+      </uix:NApplicationCard.OCREngine>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-9, -9, 1938, 1038" ContentHash="uOQxG4N7jkmBZNn6nEr_Vw" FilePath="Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows" IconBase64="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" InformativeScreenshot="10397d5b82e7ca2b7027f81b3dfb299e.jpg" Reference="h59fKzpVfkaqLpXMSStpXQ/WZ8dnqVUxUeLBYp43z4jjg" Selector="&lt;wnd app='olk.exe' appid='Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows' title='Mail - Kai Xin - Outlook' /&gt;" Version="V3">
+          <uix:TargetApp.Arguments>
+            <InArgument x:TypeArguments="x:String" />
+          </uix:TargetApp.Arguments>
+        </uix:TargetApp>
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

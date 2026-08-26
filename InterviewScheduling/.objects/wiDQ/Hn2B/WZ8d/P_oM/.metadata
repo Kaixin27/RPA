@@ -1,0 +1,14 @@
+﻿{
+  "Name": "TODO Indicate — Type invitation body into event Description field",
+  "Type": "Element",
+  "TaxonomyType": "Input",
+  "Id": "P_oMAtQ9zEeWIGyurKmCYg",
+  "Reference": "h59fKzpVfkaqLpXMSStpXQ/P_oMAtQ9zEeWIGyurKmCYg",
+  "ParentRef": "h59fKzpVfkaqLpXMSStpXQ/WZ8dnqVUxUeLBYp43z4jjg",
+  "Created": "2026-08-26T16:37:22.4029346Z",
+  "Updated": "2026-08-26T16:37:22.4029346Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

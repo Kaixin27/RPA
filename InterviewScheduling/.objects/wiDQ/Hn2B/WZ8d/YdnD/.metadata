@@ -1,0 +1,14 @@
+﻿{
+  "Name": "TODO Indicate — Click Calendar navigation icon (left rail)",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "YdnDLLpPhEKvjCLQjgjTig",
+  "Reference": "h59fKzpVfkaqLpXMSStpXQ/YdnDLLpPhEKvjCLQjgjTig",
+  "ParentRef": "h59fKzpVfkaqLpXMSStpXQ/WZ8dnqVUxUeLBYp43z4jjg",
+  "Created": "2026-08-26T16:31:19.0756446Z",
+  "Updated": "2026-08-26T16:31:19.0756446Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

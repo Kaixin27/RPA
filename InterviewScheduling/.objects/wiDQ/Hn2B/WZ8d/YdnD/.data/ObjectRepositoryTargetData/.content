@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="OK7hhUyAmEKYaiKYl4a6cw" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" DesignTimeRectangle="13, 129, 50, 51" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd aaname='Mail - Kai Xin - Outlook - Web content' cls='Chrome_WidgetWin_1' title='Mail - Kai Xin - Outlook' /&gt;&lt;ctrl name='Mail - Kai Xin - Outlook' role='document' /&gt;&lt;ctrl name='left-rail-appbar' role='grouping' /&gt;&lt;ctrl name='Calendar' role='grouping' /&gt;&lt;ctrl name='Calendar' role='push button' /&gt;" Guid="56beeb1d-a73d-4223-aedb-127ddd6ad8cd" ScopeSelectorArgument="&lt;wnd app='olk.exe' appid='Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows' title='Mail - Kai Xin - Outlook' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="68ff1dbd49a55f29fe1647dcd05f90cd.jpg" xmlns="">0EBM7mznY5U2lFHv2EbTAFg</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

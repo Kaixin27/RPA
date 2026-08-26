@@ -1,0 +1,14 @@
+﻿{
+  "Name": "TODO Indicate — Click the 'next month' arrow in the calendar popup",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "6Qeeu69dGUCG_IUWU6vpYg",
+  "Reference": "h59fKzpVfkaqLpXMSStpXQ/6Qeeu69dGUCG_IUWU6vpYg",
+  "ParentRef": "h59fKzpVfkaqLpXMSStpXQ/WZ8dnqVUxUeLBYp43z4jjg",
+  "Created": "2026-08-26T18:32:20.5436632Z",
+  "Updated": "2026-08-26T18:32:20.5436632Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

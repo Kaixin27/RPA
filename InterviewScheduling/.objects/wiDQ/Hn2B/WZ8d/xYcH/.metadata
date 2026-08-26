@@ -1,0 +1,14 @@
+﻿{
+  "Name": "TODO Indicate - Click Date Picker",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "xYcHn19m9EyvDWZFnu7pmA",
+  "Reference": "h59fKzpVfkaqLpXMSStpXQ/xYcHn19m9EyvDWZFnu7pmA",
+  "ParentRef": "h59fKzpVfkaqLpXMSStpXQ/WZ8dnqVUxUeLBYp43z4jjg",
+  "Created": "2026-08-26T18:45:13.8028776Z",
+  "Updated": "2026-08-26T18:45:13.8028776Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
